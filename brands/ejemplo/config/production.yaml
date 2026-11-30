@@ -1,0 +1,10 @@
+voice:
+  provider: elevenlabs
+  # Voz de serie de ElevenLabs (vale con la cuenta gratis). Cuando tengas la tuya, cambia aquí el ID
+  # (ElevenLabs → Voices → la voz → «ID») o pide a Claude que te diseñe una (/mascota, paso de la voz).
+  voice_id: "cgSgspJ2msm6clMCkdW9"
+  voice_name: "Jessica (de serie)"
+  model: "eleven_v3"
+hashtags: []
+music:
+  default_mood: "upbeat"

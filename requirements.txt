@@ -1,0 +1,19 @@
+# Lo justo para hacer vídeos en el PC (sin GPU). /empezar lo instala en .venv
+# Versiones fijas: las probadas juntas (con las últimas, faster-whisper 1.2.1 no abre el audio con av 19).
+# yt-dlp va sin techo: las redes cambian y hay que tenerlo al día (pip install -U yt-dlp si un enlace no baja).
+python-dotenv==1.2.2
+PyYAML==6.0.3
+requests==2.34.2
+numpy==2.5.1
+pillow==12.3.0          # imágenes, portadas, ajuste de textos
+playwright==1.60.0      # Chromium: cada fotograma se dibuja en un navegador sin ventana
+faster-whisper==1.2.1   # tiempos de cada palabra de la voz (subtítulos y boca de la mascota) y transcribir referencias
+av==18.0.0
+ctranslate2==4.8.1
+tokenizers==0.22.2
+huggingface_hub==1.24.0
+onnxruntime==1.27.0
+yt-dlp>=2026.8.19       # bajar el reel o short que quieres analizar
+lxml==6.2.1             # revisión de textos de las ilustraciones
+pymupdf==2.1            # PDF a imagen (capturas de documentos oficiales)
+shapely==2.2.0          # plano de calles (scripts/plano_osm.py)

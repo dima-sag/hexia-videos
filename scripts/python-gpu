@@ -1,0 +1,7 @@
+#!/bin/sh
+# Python del motor en Mac/Linux (en Windows es scripts\python-gpu.cmd): el de CE_PYTHON si existe; si no, el del
+# entorno virtual .venv de esta carpeta. Uso: scripts/python-gpu scripts/pieza.py render <marca> <id>
+if [ -n "$CE_PYTHON" ]; then
+  exec "$CE_PYTHON" "$@"
+fi
+exec "$(dirname "$0")/../.venv/bin/python" "$@"

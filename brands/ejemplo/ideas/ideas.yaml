@@ -1,0 +1,10 @@
+# Ideas de ejemplo: propuestas para aprobar o descartar.
+# estado: propuesta | aprobada | descartada · formato: explica | lista | ranking | meses | elige | comparativa…
+ideas:
+  - id: e02_prompt-viaje
+    titulo: "El prompt para que la IA te planee el viaje (y no te mande a un museo cerrado)"
+    estado: aprobada
+    formato: explica
+    referencia: https://www.instagram.com/reel/DgSNH53z1WP/
+    angulo: "Los 6 datos que hay que darle a la IA y la frase que le obliga a marcar lo que no ha comprobado"
+    verificar: "OpenAI avisa de que ChatGPT puede equivocarse sonando seguro (help.openai.com/en/articles/8313428)"

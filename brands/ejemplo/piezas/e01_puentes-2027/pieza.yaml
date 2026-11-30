@@ -1,0 +1,89 @@
+# Pieza de EJEMPLO · formato puentes + presentador Pip (la mascota de ejemplo). Sirve para probar que todo funciona:
+#   scripts\python-gpu.cmd scripts\pieza.py render ejemplo e01_puentes-2027
+# Necesita ELEVENLABS_API_KEY en .env y una voz en brands/ejemplo/config/production.yaml (o aquí en video.voz).
+# Datos: fiestas laborales comunes de 2027 en España + Jueves Santo (festivo en 17 de 19 territorios; NO en Cataluña
+# ni C. Valenciana). Fuente: Resolución de 8-oct-2026, BOE núm. 254 de 13-oct-2026 (BOE-A-2026-21254). El formato
+# calcula los días libres y a pedir y comprueba que cuadran con lo que dice cada puente.
+formato: puentes
+ficha:
+  titulo: 'Puentes 2027: 9 días de vacaciones = 31 libres'
+  estado: produccion
+  fecha_prevista: null
+  canales:
+    instagram: {estado: pendiente}
+    youtube: {estado: pendiente}
+    tiktok: {estado: pendiente}
+  notas: 'Pieza de ejemplo del kit.'
+
+id: "e01_puentes-2027"
+tema: tapas
+anio: 2027
+titulo: "PUENTES *2027*"
+titulo_youtube: "Puentes 2027: con 9 días de vacaciones, 31 libres"
+firma: ""
+pie: "Fuente: BOE, 13-oct-2026 (fiestas comunes)"
+gancho:
+  lineas: ["9 días de vacaciones", "= *31 días libres*"]
+  voz: "[excited] Nueve días de vacaciones… ¡y treinta y un días libres en los puentes de 2027! Apunta."
+festivos: [2027-01-01, 2027-01-06, 2027-03-25, 2027-03-26, 2027-05-01, 2027-10-12, 2027-11-01, 2027-12-06, 2027-12-08,
+           2027-12-25]
+puentes:
+  - nombre: "Reyes"
+    desde: 2027-01-01
+    hasta: 2027-01-10
+    pide: 4
+    libres: 10
+    texto: "Pide 4 → *10 días libres*"
+    voz: "En Reyes pides cuatro y tienes diez libres."
+  - nombre: "Semana Santa"
+    desde: 2027-03-20
+    hasta: 2027-03-28
+    pide: 3
+    libres: 9
+    texto: "Pide 3 → *9 días libres*"
+    voz: "En Semana Santa pides tres y son nueve. [whispers] En Cataluña y Valencia, el Jueves Santo no es festivo."
+  - nombre: "12 de octubre"
+    desde: 2027-10-09
+    hasta: 2027-10-12
+    pide: 1
+    libres: 4
+    texto: "Pide 1 → *4 días libres*"
+    voz: "En octubre, pide el lunes once y tienes cuatro."
+  - nombre: "Todos los Santos"
+    desde: 2027-10-30
+    hasta: 2027-11-01
+    pide: 0
+    libres: 3
+    texto: "Cae en lunes → *3 días gratis*"
+    voz: "Todos los Santos cae en lunes, ¡puente gratis!"
+  - nombre: "Constitución"
+    desde: 2027-12-04
+    hasta: 2027-12-08
+    pide: 1
+    libres: 5
+    texto: "Pide 1 → *5 días libres*"
+    voz: "Y en diciembre pide el martes siete, ¡cinco seguidos!"
+pausas: {gancho: 0.15, antes: 0.2, despues: 0.12}
+cierre:
+  voz: "[mischievously] Y todo eso, pidiendo solo…"     # empalma con el gancho (vídeo en bucle)
+cta: ""
+video:
+  velocidad: 1.08
+presentador:
+  mascota: ejemplo
+  pos: izda                          # en la vista del año, abajo a la izquierda (el formato deja ahí el hueco)
+  escala: 0.7
+  y: 1430
+  lineas:                            # una por frase: gancho, los 5 puentes y el cierre
+    - {expr: asombro, momentos: [{en: apunta, expr: picaro}]}
+    - {expr: senalaArriba, momentos: [{en: diez, expr: pulgar}]}
+    - {expr: mira, momentos: [{en: jueves, expr: susurra}]}
+    - {pos: dcha, expr: senalaArribaIzq, momentos: [{en: cuatro, expr: pulgar}]}
+    - {expr: euros, momentos: [{en: gratis, expr: aplaude}]}
+    - {pos: izda, expr: contento, momentos: [{en: cinco, expr: pulgar}]}
+    - {expr: picaro}
+musica: {carpeta: brands/_shared/music/upbeat}
+caption_linea1: "PUENTES 2027: con 9 días de vacaciones, 31 días libres 🗓️"
+pregunta: "¿Cuál vas a coger? 👇"
+hashtags: ["#puentes2027", "#vacaciones", "#calendariolaboral"]
+fuentes: ["BOE núm. 254, 13-oct-2026 (BOE-A-2026-21254)"]

@@ -1,0 +1,56 @@
+# Credenciales: NUNCA en git
+.env
+.env.*
+!.env.example
+brands/*/secrets/
+credentials.json
+client_secret*.json
+token.json
+*token*.json
+service-account*.json
+cookies*.txt
+*.cnf
+
+# Datos de cada marca (colas, analytics, estadísticas): son tuyos, fuera de git
+brands/*/data/
+logs/
+*.db
+*.sqlite
+
+# Vídeos, audio y renders
+*.mp4
+*.mp3
+*.wav
+!brands/_shared/sfx/*.mp3
+!brands/_shared/music/**/*.mp3
+!brands/*/musica/**/*.mp3
+*.filtergraph
+brands/*/piezas/*/salida/
+salida/
+brands/_shared/cache/
+stock_cache.json
+# Vídeos de otros que analizas (scripts/analizar_referencia.py): en git solo el análisis y la lectura (.md)
+brands/_shared/referencias/**
+!brands/_shared/referencias/**/
+!brands/_shared/referencias/**/*.md
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc
+.pytest_cache/
+
+# Sistema
+.DS_Store
+desktop.ini
+Thumbs.db
+node_modules/
+
+# Modelos locales (GPU)
+models/
+*.gguf
+*.safetensors
+
+# Caché que el render rellena solo (volumen de cada efecto)
+brands/_shared/sfx/_niveles.json

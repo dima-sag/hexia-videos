@@ -1,0 +1,134 @@
+# Pieza e02_prompt-viaje · formato explica · réplica mejorada de instagram.com/reel/DgSNH53z1WP (lectura.md en la referencia)
+formato: explica
+ficha:
+  titulo: El prompt para que la IA te planee el viaje
+  estado: revision
+  fecha_prevista: null
+  canales:
+    instagram:
+      estado: pendiente
+    youtube:
+      estado: pendiente
+    tiktok:
+      estado: pendiente
+  notas: Réplica de DgSNH53z1WP. Datos en fuentes/datos.md.
+
+id: "e02_prompt-viaje"
+titulo: "El prompt para que la IA te planee el viaje"
+estilo: noche
+video:
+  cierre: -0.03
+  pausa_max: 0.2
+  velocidad: 1.08
+  loop: true
+cta:
+  tipo: enviar
+  voz: "Mándaselo a quien siempre organiza el viaje"
+  texto: ""
+presentador:
+  mascota: ejemplo
+  pos: izda
+  escala: 0.66
+  y: 1430
+musica: {carpeta: brands/_shared/music/upbeat}
+escenas:
+  - voz: "[excited] Le pides el viaje a la IA y te manda a un museo cerrado."
+    svg_archivo: ilustraciones/e1.svg
+    transicion: corte
+    codi: {pos: izda, expr: senalaArriba, momentos: [{en: museo, expr: mira}, {en: cerrado, expr: horror}]}
+    anim:
+      - {id: puntos, efecto: flota, en: 0, amp: 8, vel: 2.5}
+      - {id: g1, efecto: late, en: museo}
+      - {id: cerrado, efecto: pop, en: cerrado, sonido: sello_goma}
+  - voz: "Pasa porque le das una frase sola, y el resto lo rellena a ciegas."
+    svg_archivo: ilustraciones/e2.svg
+    transicion: corte
+    codi: {expr: duda, momentos: [{en: frase, expr: senala}, {en: ciegas, expr: encoge}]}
+    anim:
+      - {id: sub1, efecto: subraya, en: frase, dur: 0.5}
+      - {id: ia2, efecto: rellena, en: resto, dur: 0.8}
+      - {id: int0, efecto: pop, en: ciegas}
+      - {id: int1, efecto: pop, en: ciegas, retraso: 0.12}
+      - {id: int2, efecto: pop, en: ciegas, retraso: 0.24}
+      - {id: int1, efecto: balancea, en: 0, amp: 6}
+  - voz: "El truco es darle seis datos. Destino y fechas, cuántos sois, presupuesto al día, dónde dormís, cómo os movéis y qué os gusta."
+    svg_archivo: ilustraciones/e3.svg
+    transicion: corte
+    codi: {pos: dcha, expr: idea, momentos: [{en: datos, expr: senalaArribaIzq}, {en: gusta, expr: pulgar}]}
+    anim:
+      - {id: seis, efecto: cuenta, en: seis, desde: 0, dur: 0.6, sonido: contador}
+      - {id: d0, efecto: pop, en: destino}
+      - {id: d1, efecto: pop, en: cuántos}
+      - {id: d2, efecto: pop, en: presupuesto}
+      - {id: d3, efecto: pop, en: dónde}
+      - {id: d4, efecto: pop, en: cómo}
+      - {id: d5, efecto: pop, en: gusta}
+  - voz: "Pídele que agrupe las visitas por barrios, para no cruzar la ciudad tres veces."
+    svg_archivo: ilustraciones/e4.svg
+    transicion: corte
+    codi: {pos: dcha, expr: senalaArribaIzq, momentos: [{en: barrios, expr: asiente}, {en: veces, expr: nono}]}
+    anim:
+      - {id: rio, efecto: flujo, en: 0}
+      - {id: zig, efecto: sale, en: agrupe, dur: 0.3}
+      - {id: p0, efecto: mueve, en: agrupe, dx: 50, dy: 40, dur: 0.6}
+      - {id: p1, efecto: mueve, en: agrupe, dx: -80, dy: -50, dur: 0.6}
+      - {id: p2, efecto: mueve, en: agrupe, dx: 80, dy: -20, dur: 0.6}
+      - {id: p3, efecto: mueve, en: agrupe, dx: 20, dy: 50, dur: 0.6}
+      - {id: p4, efecto: mueve, en: agrupe, dx: 50, dy: -240, dur: 0.6}
+      - {id: p5, efecto: mueve, en: agrupe, dx: 0, dy: 110, dur: 0.6}
+      - {id: p6, efecto: mueve, en: agrupe, dx: -220, dy: -10, dur: 0.6}
+      - {id: p7, efecto: mueve, en: agrupe, dx: -30, dy: -110, dur: 0.6}
+      - {id: p8, efecto: mueve, en: agrupe, dx: -120, dy: -40, dur: 0.6}
+      - {id: b0, efecto: dibuja, en: barrios, dur: 0.5}
+      - {id: b1, efecto: dibuja, en: barrios, dur: 0.5, retraso: 0.1}
+      - {id: b2, efecto: dibuja, en: barrios, dur: 0.5, retraso: 0.2}
+      - {id: sub4, efecto: subraya, en: barrios, dur: 0.5}
+  - voz: "Y la frase clave, que te marque lo que no ha podido comprobar. Hasta OpenAI avisa de que ChatGPT puede sonar seguro y equivocarse."
+    svg_archivo: ilustraciones/e5.svg
+    transicion: corte
+    codi: {pos: izda, expr: susurra, momentos: [{en: comprobar, expr: lupa}, {en: equivocarse, expr: alto}]}
+    anim:
+      - {id: u5, efecto: pop, en: frase}
+      - {id: ia5, efecto: aparece, en: marque}
+      - {id: tag0, efecto: pop, en: comprobar, sonido: notif_alerta}
+      - {id: tag1, efecto: pop, en: comprobar, retraso: 0.2}
+      - {id: aviso, efecto: pop, en: avisa}
+      - {id: aviso, efecto: late, en: seguro}
+      - {id: compru, efecto: aparece, en: equivocarse}
+  - voz: "Mándaselo a quien siempre organiza el viaje, y que mire la web oficial de cada sitio."
+    svg_archivo: ilustraciones/e6.svg
+    transicion: corte
+    codi: {expr: senalaArriba, momentos: [{en: mándaselo, expr: picaro}, {en: oficial, expr: pulgar}]}
+    anim:
+      - {id: avion, efecto: balancea, en: 0, amp: 8}
+      - {id: org, efecto: aparece, en: organiza}
+      - {id: h0, efecto: pop, en: oficial}
+      - {id: h1, efecto: pop, en: oficial, retraso: 0.15}
+      - {id: h2, efecto: pop, en: oficial, retraso: 0.3}
+      - {id: ok6, efecto: pop, en: sitio, sonido: correcto}
+  - voz: "Porque si no…"
+    svg_archivo: ilustraciones/e7.svg
+    transicion: corte
+    codi: {expr: senalaArriba}
+    anim:
+      - {id: puntos, efecto: flota, en: 0, amp: 8, vel: 2.5}
+caption_linea1: "El PROMPT para que la IA te planee el VIAJE (y no te mande a un museo cerrado) ✈️"
+pregunta: "¿Se lo has pedido ya alguna vez a la IA? ¿Qué te falló? 👇"
+hashtags: ["#viajes", "#inteligenciaartificial", "#trucosdeviaje"]
+caption_texto: |
+  El PROMPT para que la IA te planee el VIAJE (y no te mande a un museo cerrado) ✈️ ¿Se lo has pedido ya alguna vez? ¿Qué te falló? 👇
+
+  El prompt, para copiar y pegar:
+
+  Organiza mi viaje con estos datos:
+  1. Destino y fechas: [...]
+  2. Cuántos somos (y edades): [...]
+  3. Presupuesto al día: [...]
+  4. Dónde dormimos: [...]
+  5. Cómo nos movemos (a pie, transporte público, coche): [...]
+  6. Qué nos gusta: [...]
+  Agrupa las visitas por barrios para no cruzar la ciudad varias veces. Dame horarios orientativos y el precio de cada entrada, y marca lo que no hayas podido comprobar.
+
+  Antes de ir, mira la web oficial de cada sitio: horarios y cierres cambian.
+
+  #viajes #inteligenciaartificial #trucosdeviaje

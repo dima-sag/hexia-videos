@@ -1,0 +1,4 @@
+# El lanzador de Mac tiene que llegar con saltos de línea de Unix aunque el repo se clone en Windows
+scripts/python-gpu text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

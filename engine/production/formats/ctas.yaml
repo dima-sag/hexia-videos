@@ -1,0 +1,72 @@
+# Lista cerrada de CTA (llamadas a la acción) de los vídeos: cada vídeo lleva UNA principal, de esta lista, para
+# poder medir qué consigue cada tipo (scripts/cta.py resumen).
+#
+# Cada pieza la declara en su pieza.yaml con `cta: {tipo, voz, texto}` (pieza.py nueva deja el hueco con el tipo que
+# toca) y scripts/cta.py la apunta en `ficha.cta`:
+#   ficha.cta = {tipo, forma, texto, origen: declarado|deducido|manual, otros: [tipos secundarios], post: tipo|null}
+#     tipo   — una clave de `tipos` (abajo); `ninguno` si el vídeo no pide nada.
+#     forma  — cómo sale en el vídeo: voz (lo dice la mascota), rotulo (texto en pantalla), pegatina (bloques.pegatina,
+#              ~2 s a mitad de vídeo, sin voz). Si la única llamada está en el texto de publicación, el vídeo es
+#              `ninguno` y esa llamada queda en `post`.
+#     otros  — los demás tipos que también salen en el vídeo («Guárdalo, y mándaselo a…» = guardar + [enviar]).
+#     post   — el tipo de la llamada del texto de publicación, o null.
+#
+# La pegatina es una FORMA, no un tipo: avion y grupo = enviar; pin, marcador y calendario = guardar;
+# bocadillo = comentar.
+#
+# Para repartir la prueba: `scripts\python-gpu.cmd scripts\cta.py siguiente <marca>` dice qué tipo toca (el menos
+# usado en las 8 últimas piezas de la marca, dentro de lo permitido).
+#
+# Reglas: OPCIONAL; una sola llamada, dicha como consejo dentro de la última frase (el vídeo sigue en bucle: nada de
+# pantalla de cierre ni de «sígueme» suelto); nunca «comenta SÍ», «etiqueta a» ni «dale like»
+# (las plataformas lo castigan). La pregunta para comentar tiene que tener varias respuestas de verdad.
+
+orden: [enviar, guardar, seguir, comentar, palabra, enlace, ninguno]
+# Los que reparte `cta.py siguiente` (en este orden si hay empate). palabra y enlace no entran en el reparto: se usan
+# cuando la pieza tiene algo que mandar (una lista, enlaces), no para probar.
+rotacion: [enviar, guardar, seguir, comentar]
+
+# Qué tipos puede usar cada marca. Una marca que no esté aquí puede usarlos todos. Si una marca no debe vender nada
+# (ni enlaces ni «te lo mando por privado»), déjale solo los cuatro primeros y añádela a SIN_COMERCIAL en scripts/cta.py.
+permitidos:
+  ejemplo: [enviar, guardar, seguir, comentar, ninguno]
+
+# `frases`: dos o tres frases modelo POR MARCA, con su voz. Las de `ejemplo` son de muestra: escribe las de tu marca
+# (clave = carpeta de brands/) con el tono de tu mascota.
+tipos:
+  enviar:
+    pide: que lo mande a una persona concreta (DM o grupo). Mide compartidos.
+    formas: [voz, rotulo, pegatina, post]
+    pegatinas: [avion, grupo]
+    frases:
+      ejemplo: ["Mándaselo a quien le venga bien.", "Pásaselo a quien siempre pregunta esto."]
+  guardar:
+    pide: que lo guarde para cuando le haga falta. Mide guardados.
+    formas: [voz, rotulo, pegatina, post]
+    pegatinas: [pin, marcador, calendario]
+    frases:
+      ejemplo: ["Guárdalo para cuando te haga falta.", "Guárdalo, que luego no te acuerdas."]
+  seguir:
+    pide: que siga a la mascota o a la cuenta, con la promesa de lo que va a recibir. Mide seguidores.
+    formas: [voz, rotulo, post]
+    frases:
+      ejemplo: ["Sigue a Pip, que cada semana hay uno nuevo.", "Sigue a Pip: te lo cuento antes de que te pille."]
+  comentar:
+    pide: que responda una pregunta de verdad sobre el vídeo (varias respuestas posibles). Mide comentarios.
+    formas: [voz, rotulo, pegatina, post]
+    pegatinas: [bocadillo]
+    frases:
+      ejemplo: ["¿Tú qué harías?", "¿Cuál no conocías?"]
+  palabra:
+    pide: que comente una palabra para recibir algo por mensaje privado. Mide comentarios y mensajes.
+    formas: [voz, rotulo, post]
+    frases:
+      ejemplo: ["Comenta LISTA y te la mando por privado."]
+  enlace:
+    pide: que vaya al enlace de la bio. Mide clics.
+    formas: [voz, rotulo, post]
+    frases:
+      ejemplo: ["Lo tienes en el enlace de mi perfil."]
+  ninguno:
+    pide: nada (el vídeo acaba en bucle o en el dato). Es el grupo de control.
+    formas: []

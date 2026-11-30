@@ -1,0 +1,100 @@
+---
+name: empezar
+description: Instala y deja listo el kit de vídeos la primera vez - comprueba e instala Python 3.12, FFmpeg, el entorno .venv con sus paquetes y Chromium; guarda la clave de ElevenLabs en .env sin que pase por el chat; renderiza el vídeo de prueba de la mascota Pip y pregunta por la primera idea o URL. Úsalo justo después de clonar el repo, cuando no exista .venv o .env, o cuando el usuario diga «empezar», «instalar» o «configurar».
+---
+
+# /empezar: del repo recién clonado a tu primer vídeo
+
+Vas a dejar el kit funcionando con el usuario, que probablemente no es programador. Reglas:
+- **Habla claro y corto.** Antes de cada paso, una frase de qué vas a hacer y por qué; al acabarlo, qué ha quedado.
+- **Instalar, con su OK.** Antes de instalar programas, di qué y cuánto ocupa, y espera el sí. Lo de dentro de la
+  carpeta (`.venv`, paquetes, Chromium) se puede hacer seguido tras un solo OK.
+- **La clave nunca por el chat.** Si el usuario la pega en el chat, dile que la borre en ElevenLabs y cree otra, y no la
+  uses. Nunca imprimas `.env`.
+- Si algo falla, lee el error, arréglalo y sigue; no te saltes pasos en silencio.
+- Trabaja siempre dentro de la carpeta del kit (la raíz del repo).
+
+## 0. Sistema
+Mira qué sistema es (Windows o Mac) y úsalo en todo lo que sigue:
+- **Windows:** lanzador `scripts\python-gpu.cmd`; instalador de programas `winget`.
+- **Mac:** lanzador `scripts/python-gpu`; instalador `brew` (Homebrew). Avisa una vez: «en Mac el kit no está probado;
+  si algo falla lo arreglamos sobre la marcha».
+
+## 1. Comprobar qué hay (sin instalar nada)
+En una sola orden, mira y enseña en una tabla qué hay y qué falta:
+- Python 3.12 (también vale 3.11 o 3.13).
+  - Windows: `py -3.12 --version`; si no hay `py`, `python --version`.
+  - Mac: `python3.12 --version` o `python3 --version`.
+- FFmpeg: `ffmpeg -version`.
+- Git: `git --version` (si el repo se ha clonado, ya está).
+- Mac: Homebrew, `brew --version`.
+
+## 2. Instalar lo que falte (con su OK)
+**Windows** (winget viene con Windows 10/11; si pide aceptar términos, ya van los flags):
+- Python: `winget install -e --id Python.Python.3.12 --scope user --accept-source-agreements --accept-package-agreements`
+- FFmpeg: `winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements`
+- Lo recién instalado no está aún en el PATH de esta terminal: usa `py -3.12` (el lanzador `py` sí se ve), o la ruta
+  `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`. FFmpeg lo encuentra solo `comprobar_kit.py` (paso 4).
+
+**Mac:**
+- Si no hay Homebrew, no lo instales tú (pide la contraseña del Mac): dile que abra la app Terminal, pegue la orden de
+  https://brew.sh y te avise.
+- `brew install python@3.12 ffmpeg`
+
+## 3. Entorno del kit (un solo OK, ~5-10 min; ~1,5 GB)
+Windows:
+```
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install --upgrade pip
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m playwright install chromium
+```
+Mac: lo mismo con `python3.12 -m venv .venv` y `.venv/bin/python`.
+Lanza la instalación de paquetes y la de Chromium en segundo plano si tu herramienta lo permite (tardan), y mientras
+tanto sigue con el paso 5 (la cuenta de ElevenLabs).
+
+## 4. Comprobar
+`scripts\python-gpu.cmd scripts\comprobar_kit.py` (Mac: `scripts/python-gpu scripts/comprobar_kit.py`). Si FFmpeg está
+instalado pero fuera del PATH, el script apunta su ruta en `.env` solo. Arregla cada «NO» salvo la clave, que va ahora.
+
+## 5. Clave de ElevenLabs
+Explica en dos frases: ElevenLabs pone la voz a los vídeos; la cuenta gratis vale para probar (unos 10 minutos de voz al
+mes, sin uso comercial; para publicar en una cuenta que gane dinero hace falta el plan Starter).
+1. Si no tiene cuenta: https://elevenlabs.io/app/sign-up (con Google es un clic).
+2. Que vaya a https://elevenlabs.io/app/settings/api-keys → **Create API key**, le ponga un nombre (p. ej. «vídeos»),
+   deje los permisos por defecto (o al menos Text to Speech y Voices) y pulse crear. Que la **copie** (el botón de
+   copiar) y te diga «copiada». Que no la pegue en el chat.
+3. Lanza `scripts\python-gpu.cmd scripts\clave_elevenlabs.py`: la lee del portapapeles, la comprueba con ElevenLabs y
+   la guarda en `.env`, enseñando solo el principio y el final. Dile cuántos créditos le quedan.
+4. Si dice que no hay clave en el portapapeles, que la copie otra vez y repite.
+
+## 6. Primera prueba: Pip sin gastar nada
+`scripts\python-gpu.cmd scripts\probar_mascota.py ejemplo hoja` → enséñale la hoja de expresiones de **Pip**
+(`salida/mascotas/ejemplo/`) y explica que es la mascota de ejemplo y que con /mascota se crea la suya.
+
+## 7. Vídeo de prueba (gasta ~700 créditos de ElevenLabs, ~1 minuto de voz)
+Pide OK y lanza en una sola orden el render y la revisión:
+`scripts\python-gpu.cmd scripts\pieza.py render ejemplo e01_puentes-2027` y después
+`scripts\python-gpu.cmd scripts\revisar_pieza.py ejemplo e01_puentes-2027`.
+- Tarda unos minutos (la primera vez baja además el modelo de Whisper, ~150 MB). Si el portátil va justo de memoria,
+  pon `CE_HILOS_RENDER=3` en `.env` antes.
+- Ábrele el vídeo: `brands/ejemplo/piezas/e01_puentes-2027/salida/e01_puentes-2027_FINAL.mp4` (Windows: `start ""
+  "<ruta>"`; Mac: `open "<ruta>"`).
+- Mira tú `salida/revision/hoja_contacto.png` y, si algo se ve o suena mal, arréglalo antes de seguir.
+- La voz es una de serie de ElevenLabs (Jessica). Cuéntale que puede cambiarla por otra de la biblioteca o diseñar
+  la de su mascota más adelante.
+
+## 8. Cierre
+Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo.
+
+Si esta sesión no se abrió dentro de la carpeta del kit (p. ej. se abrió en Documentos y clonaste desde ahí), dile que
+**la próxima vez abra Claude Code directamente en la carpeta `videos-ia-sherpa`** (app de escritorio: elegir esa carpeta
+al empezar; terminal: `cd` a ella y `claude`), para que cargue las instrucciones del kit y las órdenes /video y
+/mascota. En esta sesión, sigue tú los archivos de las skills (`.claude/skills/<nombre>/SKILL.md`) y lee `AGENTS.md`.
+
+Después pregunta, tal cual:
+
+**«¿Me das una idea o la URL de un reel/short?»**
+
+Con la respuesta, sigue la skill **/video** (`.claude/skills/video/SKILL.md`). Si quiere su propia marca primero,
+créala desde `brands/_plantilla` (nombre y slug, tema, público, tono, idioma, países) antes del vídeo.

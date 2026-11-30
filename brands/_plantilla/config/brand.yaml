@@ -1,0 +1,10 @@
+name: ""
+slug: ""
+mission: ""
+audience: ""
+tone: ""
+language: "es"
+primary_market: "ES"
+canales: [instagram]          # instagram | tiktok | youtube (las que tenga la marca)
+canales_api: []               # las que ya publican por API (credenciales conectadas); TikTok siempre a mano
+web: ""

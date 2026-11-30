@@ -1,0 +1,8 @@
+voice:
+  provider: elevenlabs
+  voice_id: ""             # el de tu voz en ElevenLabs (Voices → la voz → ID); /arranque te ayuda a elegirla o diseñarla
+  voice_name: ""
+  model: "eleven_v3"       # eleven_v3 actúa las etiquetas ([laughs], [whispers]…); eleven_v4 suele sonar más natural: prueba las dos
+hashtags: []
+music:
+  default_mood: "upbeat"

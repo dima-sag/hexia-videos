@@ -1,0 +1,106 @@
+# Catálogo de TIPOS de vídeo que tiene el motor. Un tipo = un formato (engine/production/formats/<formato>.py) +
+# estilo + reglas. `marcas`: las tuyas que lo usan (rellénalo cuando las tengas).
+#   estado: listo          → se puede producir ya
+#           en_desarrollo  → falta montarlo antes de producir piezas de ese tipo
+tipos:
+  - id: explica
+    nombre: Explicativo ilustrado
+    descripcion: Dibujos animados al ritmo de la voz que explican el porqué de algo. Estilos noche, papel, pizarra o pop. Admite presentador (mascota).
+    formato: explica
+    marcas: []
+    duracion: 25-40 s
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [explica]
+    estado: listo
+
+  - id: comparativa
+    nombre: Comparativa entre países o ciudades
+    descripcion: Tabla por rondas con lo que cuesta cada cosa (en euros o en horas de sueldo) y un veredicto al final. Busca comentarios («¿y en tu país?»).
+    formato: comparativa
+    marcas: []
+    duracion: 30-40 s
+    manual: engine/production/formats/COMPARATIVA_SKILL.md
+    desde_idea: [comparativa]
+    estado: listo
+
+  - id: elige
+    nombre: Elige uno (quiz)
+    descripcion: 4 opciones con foto de calidad y la pregunta «¿cuál eliges?». Corto y en bucle; busca comentarios.
+    formato: elige
+    marcas: []
+    duracion: 12-18 s
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [elige]
+    estado: en_desarrollo
+
+  - id: ranking
+    nombre: Ranking con barras
+    descripcion: Clasificación animada (banderas o iconos, barra y cifra) que se revela de abajo arriba.
+    formato: ranking
+    marcas: []
+    duracion: 25-35 s
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [ranking]
+    estado: listo
+
+  - id: lista
+    nombre: Lista de lugares con foto y dato
+    descripcion: 4-6 sitios con foto top (Wikimedia Commons, licencia libre, sin gente) y una cifra que cuenta en pantalla.
+    formato: lista
+    marcas: []
+    duracion: 28-35 s
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [lista]
+    estado: listo
+
+  - id: meses
+    nombre: Cuándo ir (mapa de calor por meses)
+    descripcion: Destinos en filas y meses en columnas con verde/ámbar/rojo; la cámara se acerca a cada destino.
+    formato: meses
+    marcas: []
+    duracion: 28-32 s
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [meses]
+    estado: listo
+
+  - id: puentes
+    nombre: Calendario de puentes
+    descripcion: El año en calendario con los festivos y cuántos días libres sacas pidiendo pocos de vacaciones (festivos de España, BOE). Ejemplo en brands/ejemplo/piezas/e01_puentes-2027.
+    formato: puentes
+    marcas: [ejemplo]
+    duracion: 30-35 s
+    ejemplo: ejemplo/e01_puentes-2027
+    manual: engine/production/formats/ESCENAS_SKILL.md
+    desde_idea: [puentes]
+    estado: listo
+
+  # ---- tipos sobre el formato `explica` con manual propio (añadidos en nov-2026) ----
+  - id: noticia_recorte
+    nombre: Noticia con recorte, ilustrada por la mascota
+    descripcion: La noticia en pantalla nada más empezar (captura si es una nota oficial, ficha propia con «Según X» si es de un medio), con el dato marcado, y a los 3 segundos ya dice por qué te toca a ti. Luego la mascota lo cuenta con un giro y qué hacer. Si es un plan o un evento, con el plano de calles real (scripts/plano_osm.py) y vídeo o fotos reales del sitio. Con víctimas o tragedias no.
+    formato: explica
+    marcas: []
+    duracion: 35-50 s
+    manual: engine/production/formats/NOTICIA_RECORTE_SKILL.md
+    estado: listo
+
+  - id: actualidad
+    nombre: Actualidad en vivo (lo que se sabe hasta ahora)
+    descripcion: Una noticia del día en 25-40 s. Qué ha pasado, el dato oficial con su fuente, lo que dicen los medios (citados), qué cambia para ti y lo que aún no se sabe. Mapas, cronología y cifras dibujados; nunca imágenes del suceso ni inventadas. Con víctimas, tono sobrio.
+    formato: explica
+    marcas: []
+    duracion: 25-40 s
+    manual: engine/production/formats/escenas/ACTUALIDAD.md
+    estado: en_desarrollo
+
+  # ---- formatos nuevos ----
+  - id: carrusel
+    nombre: Carrusel para guardar (Instagram)
+    descripcion: 6-10 imágenes 4:5 con foto real, la mascota en portada y cierre, una idea por diapositiva y «la chuleta» (todo en una tabla, lo que se guarda). Variantes lista y datos (una cifra por imagen).
+    formato: carrusel
+    marcas: []
+    duracion: 6-10 imágenes
+    manual: engine/production/formats/CARRUSEL_SKILL.md
+    desde_idea: [carrusel]
+    estado: en_desarrollo
+
