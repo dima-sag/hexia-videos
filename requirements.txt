@@ -14,6 +14,7 @@ tokenizers==0.22.2
 huggingface_hub==1.24.0
 onnxruntime==1.27.0
 yt-dlp>=2026.8.19       # bajar el reel o short que quieres analizar
+edge-tts==7.4.2         # voz gratuita de prueba sin clave de ElevenLabs (voces de Microsoft Edge)
 lxml==6.2.1             # revisión de textos de las ilustraciones
 pymupdf==2.1            # PDF a imagen (capturas de documentos oficiales)
 shapely==2.2.0          # plano de calles (scripts/plano_osm.py)

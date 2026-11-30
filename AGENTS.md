@@ -96,6 +96,10 @@ arréglalo.
 ## Gastar lo justo
 - **ElevenLabs cuesta:** la voz se guarda en caché por frase; cambiar una frase solo regenera esa. No regeneres sin motivo.
   Con la cuenta gratis hay ~10 minutos de voz al mes y el audio no se puede usar con fines comerciales.
+- **Sin clave de ElevenLabs no se para nada:** el motor usa una voz gratuita de prueba (Microsoft Edge; sin internet, la
+  del sistema) y lo avisa al renderizar. No entiende `[excited]` ni `[whispers]` (se quitan solas) y es para practicar.
+  La voz se elige en `.env` (`CE_VOZ_EDGE`, `CE_VOZ_EDGE_TONO`, `CE_VOZ_EDGE_RITMO`). Al poner la clave, las frases se
+  regeneran con ElevenLabs.
 - **Tu plan de Claude o de Gemini:** una pieza completa (y más una réplica) gasta bastante. Lee índices y docstrings, no
   archivos enteros; junta varias órdenes en una llamada; usa la vista previa antes que el render.
 - **Render:** por CPU, con varios Chromium en paralelo (`CE_HILOS_RENDER` en `.env`, 6 por defecto; en un portátil,

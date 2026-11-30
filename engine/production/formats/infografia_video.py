@@ -85,7 +85,9 @@ def _tts(texto: str, voz: dict[str, Any], dest_dir: Path, velocidad: float = 1.0
     ajustes = {**voice.DEFAULT_VOICE_SETTINGS, **(voz.get("ajustes") or {})}
     # el idioma solo entra en la clave si se pide: sin él, la clave (y la voz cacheada) es la de siempre
     idioma = f"|{voz['idioma']}" if voz.get("idioma") else ""
-    clave = hashlib.md5(f"{voz['voice_id']}|{voz.get('model')}|{sorted(ajustes.items())}|{texto}{idioma}".encode()).hexdigest()[:14]
+    # con la voz gratuita de los kits (voice.firma_libre), otra toma: si luego pone su clave, no se reutiliza esta
+    clave = hashlib.md5(f"{voz['voice_id']}|{voz.get('model')}|{sorted(ajustes.items())}|{texto}{idioma}"
+                        f"{voice.firma_libre()}".encode()).hexdigest()[:14]
     crudo = dest_dir / f"voz_{clave}.mp3"
     if not crudo.exists():
         voice.synthesize(texto, voz["voice_id"], crudo, model_id=voz.get("model") or voice.DEFAULT_MODEL,

@@ -18,8 +18,9 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
 - **Windows 10 u 11** (probado). En **Mac** debería funcionar, pero no está probado: necesitas Homebrew.
 - **Claude Code** con tu suscripción de Claude (Pro o superior), o **Antigravity** con tu cuenta de Google.
   Ojo: cada vídeo, y sobre todo cada réplica de un vídeo de otro, gasta bastante plan.
-- Una cuenta de **ElevenLabs** (elevenlabs.io). La gratis vale para probar: unos 10 minutos de voz al mes, pero sin uso
-  comercial. Para publicar en una cuenta que gane dinero, el plan Starter.
+- Recomendado: una cuenta de **ElevenLabs** (elevenlabs.io) para la voz buena. La gratis vale para probar: unos 10
+  minutos de voz al mes, sin uso comercial; para publicar en una cuenta que gane dinero, el plan Starter. **Sin ella
+  también funciona:** el kit usa una voz gratuita de prueba (Microsoft Edge), peor pero suficiente para practicar.
 - 5 GB libres y conexión a internet.
 
 ## Qué puedes pedirle

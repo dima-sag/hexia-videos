@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 ENV = RAIZ / ".env"
 PAQUETES = {"dotenv": "python-dotenv", "yaml": "pyyaml", "requests": "requests", "numpy": "numpy", "PIL": "Pillow",
             "playwright": "playwright", "faster_whisper": "faster-whisper", "yt_dlp": "yt-dlp", "lxml": "lxml",
-            "pymupdf": "pymupdf", "shapely": "shapely"}
+            "pymupdf": "pymupdf", "shapely": "shapely", "edge_tts": "edge-tts"}
 
 
 def _env() -> dict[str, str]:
@@ -97,8 +97,10 @@ def main() -> int:
     env = _env()
     filas.append((".env", ENV.exists(), "existe" if ENV.exists() else "falta (copia .env.example como .env)"))
     clave = env.get("ELEVENLABS_API_KEY", "")
-    filas.append(("Clave ElevenLabs", bool(clave), "puesta (no se enseña)" if clave else
-                  "falta: scripts/clave_elevenlabs.py la guarda desde el portapapeles"))
+    # sin clave no es un fallo: el kit sigue con la voz gratuita de prueba (Edge; si no, la del sistema)
+    filas.append(("Voz", True, "ElevenLabs (clave puesta; no se enseña)" if clave else
+                  "sin clave de ElevenLabs: voz gratuita de prueba (Microsoft Edge). Para la buena: "
+                  "scripts/clave_elevenlabs.py"))
     prod = RAIZ / "brands/ejemplo/config/production.yaml"
     voz = re.search(r'voice_id:\s*"?([A-Za-z0-9]{10,})', prod.read_text(encoding="utf-8")) if prod.exists() else None
     filas.append(("Voz de Pip", bool(voz), voz.group(1) if voz else "falta voice_id en brands/ejemplo/config/production.yaml"))

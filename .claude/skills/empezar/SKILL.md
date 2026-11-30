@@ -55,11 +55,14 @@ tanto sigue con el paso 5 (la cuenta de ElevenLabs).
 
 ## 4. Comprobar
 `scripts\python-gpu.cmd scripts\comprobar_kit.py` (Mac: `scripts/python-gpu scripts/comprobar_kit.py`). Si FFmpeg está
-instalado pero fuera del PATH, el script apunta su ruta en `.env` solo. Arregla cada «NO» salvo la clave, que va ahora.
+instalado pero fuera del PATH, el script apunta su ruta en `.env` solo. Arregla cada «NO».
 
-## 5. Clave de ElevenLabs
-Explica en dos frases: ElevenLabs pone la voz a los vídeos; la cuenta gratis vale para probar (unos 10 minutos de voz al
-mes, sin uso comercial; para publicar en una cuenta que gane dinero hace falta el plan Starter).
+## 5. Clave de ElevenLabs (recomendada, no obligatoria)
+Explica en dos frases: ElevenLabs pone la voz buena a los vídeos; la cuenta gratis vale para probar (unos 10 minutos de
+voz al mes, sin uso comercial; para publicar en una cuenta que gane dinero hace falta el plan Starter).
+**Si no tiene cuenta, no quiere hacerla ahora o algo falla, no te pares:** sin clave el kit usa una voz gratuita de
+prueba (Microsoft Edge, sin cuenta; si no hay internet, la del sistema). Dile que suena peor, que no entiende
+`[excited]` ni `[whispers]` y que es para practicar; la clave la puede poner luego con este mismo paso. Sigue al 6.
 1. Si no tiene cuenta: https://elevenlabs.io/app/sign-up (con Google es un clic).
 2. Que vaya a https://elevenlabs.io/app/settings/api-keys → **Create API key**, le ponga un nombre (p. ej. «vídeos»),
    deje los permisos por defecto (o al menos Text to Speech y Voices) y pulse crear. Que la **copie** (el botón de
@@ -72,7 +75,7 @@ mes, sin uso comercial; para publicar en una cuenta que gane dinero hace falta e
 `scripts\python-gpu.cmd scripts\probar_mascota.py ejemplo hoja` → enséñale la hoja de expresiones de **Pip**
 (`salida/mascotas/ejemplo/`) y explica que es la mascota de ejemplo y que con /mascota se crea la suya.
 
-## 7. Vídeo de prueba (gasta ~700 créditos de ElevenLabs, ~1 minuto de voz)
+## 7. Vídeo de prueba (con clave, gasta ~700 créditos de ElevenLabs; sin clave, gratis con la voz de prueba)
 Pide OK y lanza en una sola orden el render y la revisión:
 `scripts\python-gpu.cmd scripts\pieza.py render ejemplo e01_puentes-2027` y después
 `scripts\python-gpu.cmd scripts\revisar_pieza.py ejemplo e01_puentes-2027`.
@@ -81,8 +84,8 @@ Pide OK y lanza en una sola orden el render y la revisión:
 - Ábrele el vídeo: `brands/ejemplo/piezas/e01_puentes-2027/salida/e01_puentes-2027_FINAL.mp4` (Windows: `start ""
   "<ruta>"`; Mac: `open "<ruta>"`).
 - Mira tú `salida/revision/hoja_contacto.png` y, si algo se ve o suena mal, arréglalo antes de seguir.
-- La voz es una de serie de ElevenLabs (Jessica). Cuéntale que puede cambiarla por otra de la biblioteca o diseñar
-  la de su mascota más adelante.
+- Con clave, la voz es una de serie de ElevenLabs (Jessica): puede cambiarla por otra de la biblioteca o diseñar la de
+  su mascota más adelante. Sin clave, es la voz de prueba de Edge (se cambia en `.env`: `CE_VOZ_EDGE`, `CE_VOZ_EDGE_TONO`).
 
 ## 8. Cierre
 Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo.

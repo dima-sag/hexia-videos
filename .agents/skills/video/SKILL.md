@@ -15,7 +15,8 @@ Reglas que no se saltan:
 - **De una referencia se copian el tema y la estructura**, nunca su arte, sus textos literales, su música ni su vídeo.
 - **ElevenLabs y el plan de IA cuestan:** usa la vista previa antes del render, junta órdenes y no regeneres voces sin
   motivo. **La primera vista previa ya genera la voz:** antes, di cuántos segundos de voz va a gastar (≈ los segundos
-  del vídeo; la cuenta gratis da unos 10 minutos al mes).
+  del vídeo; la cuenta gratis da unos 10 minutos al mes). Sin clave no gasta: usa la voz gratuita de prueba (Edge) y
+  sigue igual; quita tú las etiquetas `[…]` del guion si quieres, o déjalas (se quitan solas con esa voz).
 - Habla con el usuario en cada decisión importante (formato, guion, mascota), con propuestas concretas.
 
 ## A. Si te da una URL (réplica)
