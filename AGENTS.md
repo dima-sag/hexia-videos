@@ -1,4 +1,4 @@
-# Vídeos IA — kit de vídeos cortos con mascota
+# HexIA Vídeos — kit de vídeos cortos con mascota
 
 Kit para hacer Reels, Shorts y TikToks *faceless* hablando con una IA (Claude Code o Gemini en Antigravity): ilustraciones
 animadas fotograma a fotograma en Chromium, voz de ElevenLabs con la boca de la mascota sincronizada, música y efectos,

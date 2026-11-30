@@ -1,4 +1,4 @@
-# Vídeos IA con mascota
+# HexIA Vídeos: vídeos cortos con mascota, hechos con IA
 
 Haz Reels, Shorts y TikToks con una **mascota animada que habla**, ilustraciones que se mueven al ritmo de la voz,
 subtítulos, música y efectos, **hablando con Claude Code** (o con Gemini en Antigravity). Le das una idea, o el enlace
@@ -8,7 +8,7 @@ en tu ordenador; lo subes tú a tus redes.
 ## Instalación en una frase
 Abre Claude Code (o Antigravity) en tu carpeta de Documentos y pega esto:
 
-> Clona https://github.com/dima-sag/videos-ia-sherpa en mi carpeta de Documentos, entra en ella y sigue las instrucciones de .claude/skills/empezar/SKILL.md
+> Clona https://github.com/dima-sag/hexia-videos en mi carpeta de Documentos, entra en ella y sigue las instrucciones de .claude/skills/empezar/SKILL.md
 
 `/empezar` comprueba qué tienes y, con tu permiso, instala Python 3.12, FFmpeg y lo demás, te ayuda a sacar la clave de
 ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**, la mascota de ejemplo. Tarda unos

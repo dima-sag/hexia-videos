@@ -88,7 +88,7 @@ Pide OK y lanza en una sola orden el render y la revisión:
 Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo.
 
 Si esta sesión no se abrió dentro de la carpeta del kit (p. ej. se abrió en Documentos y clonaste desde ahí), dile que
-**la próxima vez abra Claude Code directamente en la carpeta `videos-ia-sherpa`** (app de escritorio: elegir esa carpeta
+**la próxima vez abra Claude Code directamente en la carpeta `hexia-videos`** (app de escritorio: elegir esa carpeta
 al empezar; terminal: `cd` a ella y `claude`), para que cargue las instrucciones del kit y las órdenes /video y
 /mascota. En esta sesión, sigue tú los archivos de las skills (`.claude/skills/<nombre>/SKILL.md`) y lee `AGENTS.md`.
 
