@@ -1,3 +1,5 @@
+<p align="center"><a href="https://hexia.es"><img src="docs/hexia-videos.png" alt="HexIA Vídeos" width="640"></a></p>
+
 # HexIA Vídeos: vídeos cortos con mascota, hechos con IA
 
 Haz Reels, Shorts y TikToks con una **mascota animada que habla**, ilustraciones que se mueven al ritmo de la voz,
@@ -66,3 +68,6 @@ panel.cmd              el panel: tu marca, tus vídeos y tus ideas (panel.comman
   vídeos, sin crédito. Si prefieres poner la música al subir el vídeo (un audio de moda de Instagram o TikTok), haz la
   pieza sin música (`musica: false`; /marca te lo pregunta).
 - Efectos de `brands/_shared/sfx/`: generados con ElevenLabs para este kit; úsalos en tus vídeos.
+
+## Más
+Guías de IA paso a paso y en español (Claude, Claude Code, ChatGPT, Gemini), cada dato con su fuente, en **[hexia.es](https://hexia.es)**.
