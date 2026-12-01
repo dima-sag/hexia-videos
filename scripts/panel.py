@@ -2,7 +2,7 @@
 post) y tus ideas. Se abre en tu navegador y no sale de tu ordenador: escucha solo en 127.0.0.1, sin subir nada.
 
     doble clic en panel.cmd (Windows) o panel.command (Mac)
-    scripts\\python-gpu.cmd scripts\\panel.py [--puerto 8765] [--sin-abrir]
+    scripts\\python-gpu.cmd scripts\\panel.py [--puerto 8790] [--sin-abrir]
 
 Lo que cambias en «Mi marca» se guarda en brands/<marca>/config/ (brand.yaml y production.yaml: `pieza_base`,
 `estilos_explica`, `voice`) y vale para los vídeos NUEVOS. Escribir guiones y dibujar sigue siendo cosa del chat
@@ -449,6 +449,13 @@ def muestra(marca: str, tipo: str, ident: str, mascota: str, lado: str) -> str:
 
 # ---------- servidor ----------
 
+class Servidor(ThreadingHTTPServer):
+    # En Windows, SO_REUSEADDR deja que dos programas escuchen en el MISMO puerto (el panel se montaba encima de otro
+    # servidor local en vez de pasar al siguiente libre): sin él, un puerto ocupado da error y se prueba el siguiente
+    allow_reuse_address = sys.platform != "win32"
+    daemon_threads = True
+
+
 class Panel(BaseHTTPRequestHandler):
     def log_message(self, *a: Any) -> None:  # sin ruido en la consola
         pass
@@ -552,13 +559,13 @@ class Panel(BaseHTTPRequestHandler):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--puerto", type=int, default=int(os.environ.get("CE_PANEL_PUERTO", 8765)))
+    ap.add_argument("--puerto", type=int, default=int(os.environ.get("CE_PANEL_PUERTO", 8790)))
     ap.add_argument("--sin-abrir", action="store_true", help="no abre el navegador")
     a = ap.parse_args()
     srv = None
     for puerto in range(a.puerto, a.puerto + 10):
         try:
-            srv = ThreadingHTTPServer(("127.0.0.1", puerto), Panel)
+            srv = Servidor(("127.0.0.1", puerto), Panel)
             break
         except OSError:
             continue
@@ -566,7 +573,7 @@ def main() -> int:
         print("NO: no hay ningún puerto libre entre", a.puerto, "y", a.puerto + 9)
         return 1
     url = f"http://127.0.0.1:{srv.server_port}/"
-    print(f"Panel en {url}  (solo en este ordenador). Para cerrarlo, cierra esta ventana o pulsa Ctrl+C.")
+    print(f"Panel en {url}  (solo en este ordenador). Para cerrarlo, cierra esta ventana o pulsa Ctrl+C.", flush=True)
     if not a.sin_abrir:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
