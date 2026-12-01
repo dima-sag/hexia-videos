@@ -5,20 +5,20 @@
 Un kit de **[hexia.es](https://hexia.es)**.
 
 Haz Reels, Shorts y TikToks con una **mascota animada que habla**, ilustraciones que se mueven al ritmo de la voz,
-subtítulos, música y efectos, **hablando con Claude Code** (o con Gemini en Antigravity). Le das una idea, o el enlace
+subtítulos, música y efectos, **hablando con Claude Code** (o con Gemini en Antigravity, o con Codex de ChatGPT). Le das una idea, o el enlace
 de un vídeo que ha funcionado, y te prepara el guion, comprueba los datos, dibuja y renderiza. El resultado es un MP4
 en tu ordenador; lo subes tú a tus redes.
 
 ## Instalación en una frase
 1. Crea una carpeta **vacía** para tus vídeos, por ejemplo `Documentos\hexia-videos` (sin tildes ni espacios).
 2. Abre **Claude Code** en esa carpeta: en la app de escritorio, pestaña Code y elige la carpeta; en la terminal, `cd` a
-   ella y `claude`. (O Antigravity con esa carpeta abierta.)
+   ella y `claude`. (O Antigravity o Codex con esa carpeta abierta.)
 3. Pega esto:
 
 > Clona https://github.com/dima-sag/hexia-videos en esta misma carpeta y sigue las instrucciones de .claude/skills/empezar/SKILL.md
 
-Hace falta Claude Code (o Antigravity): instala programas y crea archivos en tu ordenador. El chat normal de Claude
-(claude.ai o la pestaña Chat de la app) no puede. A partir de ahí, abre siempre Claude Code en esa misma carpeta.
+Hace falta Claude Code (o Antigravity, o Codex): instala programas y crea archivos en tu ordenador. El chat normal
+(claude.ai, la pestaña Chat de la app, ChatGPT o Gemini) no puede. A partir de ahí, abre siempre Claude Code en esa misma carpeta.
 
 `/empezar` comprueba qué tienes y, con tu permiso, instala Python 3.12, FFmpeg y lo demás, te ayuda a sacar la clave de
 ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**, la mascota de ejemplo. Tarda unos
@@ -26,7 +26,9 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
 
 ## Qué necesitas
 - **Windows 10 u 11** (probado). En **Mac** debería funcionar, pero no está probado: necesitas Homebrew.
-- **Claude Code** con tu suscripción de Claude (Pro o superior), o **Antigravity** con tu cuenta de Google.
+- **Claude Code** con tu suscripción de Claude (Pro o superior). Probado con él. También deberían servir
+  **Antigravity** (con tu cuenta de Google) y **Codex** de OpenAI (con ChatGPT Plus o superior), aunque no están
+  probados: si no reconocen `/video` como orden, dile «sigue `.claude/skills/video/SKILL.md` con esta idea: …».
   Ojo: cada vídeo, y sobre todo cada réplica de un vídeo de otro, gasta bastante plan.
 - Recomendado: una cuenta de **ElevenLabs** (elevenlabs.io) para la voz buena. La gratis vale para probar: unos 10
   minutos de voz al mes, sin uso comercial; para publicar en una cuenta que gane dinero, el plan Starter. **Sin ella

@@ -1,10 +1,11 @@
 # HexIA Vídeos — kit de vídeos cortos con mascota
 
-Kit para hacer Reels, Shorts y TikToks *faceless* hablando con una IA (Claude Code o Gemini en Antigravity): ilustraciones
+Kit para hacer Reels, Shorts y TikToks *faceless* hablando con una IA (Claude Code, Gemini en Antigravity o Codex): ilustraciones
 animadas fotograma a fotograma en Chromium, voz de ElevenLabs con la boca de la mascota sincronizada, música y efectos,
 subtítulos y datos comprobados. **Solo genera los vídeos** (un MP4 en tu PC): publicarlos es cosa tuya, a mano.
 
-Este archivo vale para cualquier agente: Claude Code lo carga desde `CLAUDE.md` y Antigravity lo lee tal cual. Las
+Este archivo vale para cualquier agente: Claude Code lo carga desde `CLAUDE.md`; Antigravity y Codex lo leen tal cual.
+Si tu herramienta no tiene las órdenes /video, /marca… como comandos, cada una es un archivo de instrucciones: síguelo. Las
 skills están en `.claude/skills/` (Claude Code) y repetidas en `.agents/skills/` (Antigravity).
 
 ## Lo primero
