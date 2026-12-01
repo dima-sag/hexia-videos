@@ -1,12 +1,14 @@
-# Marca de EJEMPLO para probar el motor (la pieza e01 se renderiza con ella). Para la tuya: /arranque crea
-# brands/<tu-marca>/ desde brands/_plantilla y la rellena contigo.
+# Marca de EJEMPLO, con Pip, para probar el kit. La tuya la crea /marca desde brands/_plantilla.
 name: "Ejemplo"
 slug: "ejemplo"
-mission: "Marca de prueba del motor"
+tipo: "tematica"
+mission: "Marca de prueba del kit: trucos útiles del día a día"
 audience: "público general en España"
 tone: "cercano, con humor, directo"
 language: "es"
 primary_market: "ES"
-canales: [instagram, youtube, tiktok]
-canales_api: []
+temas: [viajes, trucos con IA, dinero del día a día]
+temas_no: []
+reglas: []
+canales: [instagram, tiktok, youtube]
 web: ""

@@ -11,9 +11,20 @@ skills están en `.claude/skills/` (Claude Code) y repetidas en `.agents/skills/
 - Si no existe `.venv/` o `.env`, **la instalación está sin hacer**: propón **/empezar**
   (`.claude/skills/empezar/SKILL.md`). Instala lo que falta, guarda la clave de ElevenLabs y renderiza el vídeo de
   prueba de Pip.
-- Para hacer un vídeo desde una idea o desde la URL de un reel/short/TikTok que ha funcionado: **/video**.
+- Para hacer un vídeo desde una idea, desde la URL de un reel/short/TikTok que ha funcionado o desde la URL de una
+  noticia: **/video**.
+- Para crear la marca propia (de qué va la cuenta, a quién habla, tono, colores, voz, mascota, música): **/marca**.
 - Para crear la mascota propia: **/mascota** (guía técnica en `MASCOTAS.md`). Mientras, se usa **Pip**
   (`mascota: ejemplo`).
+
+## La marca con la que se trabaja
+- **La marca activa** es la que pone `brands/_activa.txt` (una línea con su slug; la escribe /marca). Si no existe,
+  `ejemplo` (con Pip). Todo vídeo nuevo es de la marca activa salvo que el usuario diga otra.
+- Lo que una marca quiere en todas sus piezas está en `brands/<marca>/config/production.yaml`, en `pieza_base:`
+  (estilo, mascota, música, voz…): `pieza.py nueva` ya lo copia en cada pieza nueva. Si el usuario cambia de idea
+  («ahora sin música», «otro color»), se cambia ahí y vale para los vídeos siguientes.
+- Quién es la marca (tema, público, tono, temas sí y no, reglas propias) está en `config/brand.yaml`: léelo antes de
+  proponer ideas o escribir un guion, y respétalo.
 
 ## Windows y Mac
 Probado en Windows 10/11. En Mac debería funcionar igual, pero no está probado: si algo falla, lee el error y
@@ -26,8 +37,10 @@ arréglalo.
 - `engine/`: el motor (formatos, render por escenas, voz, mascotas). Genérico: no metas nada de una marca aquí.
 - `brands/<marca>/`: lo de cada marca: `config/` (identidad, voz), `ideas/ideas.yaml`, `piezas/<id>/` (`pieza.yaml`,
   `ilustraciones/`, `fuentes/` y `salida/`, que es donde sale el vídeo).
-- `brands/ejemplo/`: marca de prueba con la pieza `e01_puentes-2027`. `brands/_plantilla/`: para crear una marca nueva.
-- `brands/_shared/`: fuentes, efectos de sonido (`sfx/`) y música CC BY (`music/`, con crédito obligatorio en el post).
+- `brands/ejemplo/`: marca de prueba (Pip) con las piezas `e01_puentes-2027` y `e02_prompt-viaje`.
+  `brands/_plantilla/`: la base que copia /marca para una marca nueva.
+- `brands/_shared/`: fuentes, efectos de sonido (`sfx/`) y música propia del kit por tono (`musica/`: alegre, calma,
+  lofi, misterio, tension; sin crédito).
 - `brands/_shared/referencias/<nombre>/`: los vídeos de otros que analizas (no se suben a ningún sitio).
 
 ## Receta: una pieza de principio a fin
@@ -68,9 +81,9 @@ arréglalo.
    - El vídeo queda en `brands/<marca>/piezas/<id>/salida/<id>_FINAL.mp4`. Ábreselo al usuario.
    - No re-renderices entero por un detalle; como mucho un segundo render.
 7. **Publicar:** el kit no publica. El usuario sube el MP4 a mano (Instagram, TikTok, YouTube). El texto del post va
-   en `caption_texto` de `pieza.yaml` (palabra clave y pregunta en la 1.ª línea, 2-3 hashtags al final y, si suena la
-   música del kit, su crédito); `scripts\python-gpu.cmd scripts\pieza.py textos <marca> <id>` lo deja listo en
-   `salida/<id>_PUBLISH.txt`.
+   en `caption_texto` de `pieza.yaml` (palabra clave y pregunta en la 1.ª línea y 2-3 hashtags al final);
+   `scripts\python-gpu.cmd scripts\pieza.py textos <marca> <id>` lo deja listo en `salida/<id>_PUBLISH.txt`.
+   Si la pieza va con `musica: false`, recuérdale que ponga él la música al subirlo.
 
 ## Formatos (`formato:` en pieza.yaml; catálogo en `engine/production/formats/catalogo.yaml`)
 - **De escenas:** explica (el más versátil), lista, ranking, meses, puentes. Manual: `ESCENAS_SKILL.md`.
@@ -100,6 +113,9 @@ arréglalo.
   del sistema) y lo avisa al renderizar. No entiende `[excited]` ni `[whispers]` (se quitan solas) y es para practicar.
   La voz se elige en `.env` (`CE_VOZ_EDGE`, `CE_VOZ_EDGE_TONO`, `CE_VOZ_EDGE_RITMO`). Al poner la clave, las frases se
   regeneran con ElevenLabs.
+- **Una conversación por vídeo.** Cada mensaje relee toda la conversación, así que una larga gasta mucho más plan.
+  Al acabar un vídeo, propón empezar de cero para el siguiente (en Claude Code, `/clear`; en Antigravity, una
+  conversación nueva). No se pierde nada: la marca, las ideas y las piezas están en archivos.
 - **Tu plan de Claude o de Gemini:** una pieza completa (y más una réplica) gasta bastante. Lee índices y docstrings, no
   archivos enteros; junta varias órdenes en una llamada; usa la vista previa antes que el render.
 - **Render:** por CPU, con varios Chromium en paralelo (`CE_HILOS_RENDER` en `.env`, 6 por defecto; en un portátil,

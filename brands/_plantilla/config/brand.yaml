@@ -1,10 +1,14 @@
+# Quién es la marca. Lo rellena /marca contigo, y la IA lo lee antes de cada idea y de cada guion.
 name: ""
 slug: ""
-mission: ""
-audience: ""
-tone: ""
+tipo: ""                 # personal (eres tú, con tu nombre o tu apodo) | tematica (una cuenta de un tema)
+mission: ""              # qué hace la cuenta por quien la ve, en una frase
+audience: ""             # a quién habla: edad, situación, qué problema le resuelve
+tone: ""                 # cómo habla: cercano, experto, gamberro, tierno…
 language: "es"
-primary_market: "ES"
-canales: [instagram]          # instagram | tiktok | youtube (las que tenga la marca)
-canales_api: []               # las que ya publican por API (credenciales conectadas); TikTok siempre a mano
+primary_market: "ES"     # país principal del público: cambia la voz, la moneda, los festivos y los ejemplos
+temas: []                # 3-5 líneas de contenido
+temas_no: []             # lo que nunca se toca
+reglas: []               # reglas propias («sin palabrotas», «cada dato con su fuente oficial»…)
+canales: [instagram, tiktok, youtube]   # dónde subes los vídeos (a mano)
 web: ""

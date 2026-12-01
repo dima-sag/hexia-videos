@@ -13,6 +13,8 @@ cookies*.txt
 
 # Datos de cada marca (colas, analytics, estadísticas): son tuyos, fuera de git
 brands/*/data/
+# La marca con la que trabajas (la escribe /marca): es de tu PC, no del kit
+brands/_activa.txt
 logs/
 *.db
 *.sqlite
@@ -22,7 +24,6 @@ logs/
 *.mp3
 *.wav
 !brands/_shared/sfx/*.mp3
-!brands/_shared/music/**/*.mp3
 !brands/*/musica/**/*.mp3
 *.filtergraph
 brands/*/piezas/*/salida/

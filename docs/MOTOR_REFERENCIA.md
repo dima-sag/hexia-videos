@@ -222,3 +222,5 @@ aeropuerto, alarma, alas, aplauso, ascensor, asco, asombro, atasco, aterriza, au
 Uno que no esté: scripts/generar_sfx.py (no se inventan nombres).
 
 ## Música (`musica: {carpeta: brands/<marca>/musica, tono: <tono>}`)
+
+- _shared: alegre, calma, lofi, misterio, tension

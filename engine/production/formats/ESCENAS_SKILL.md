@@ -31,7 +31,7 @@ video:                  # UN solo bloque video: (con dos, el render se para)
   velocidad: 1.08
   loop: true            # bucle: el final enlaza con el principio
 presentador: {mascota: ejemplo, pos: izda, escala: 0.66, y: 1430}
-musica: {carpeta: brands/_shared/music/upbeat}
+musica: {carpeta: brands/_shared/musica, tono: alegre}
 escenas:
   - voz: "[excited] Le pides el viaje a la IA y te manda a un museo cerrado."
     svg_archivo: ilustraciones/e1.svg
@@ -61,8 +61,9 @@ caption_texto: |
 De la pieza, además: `subtitulos: contorno` (subtítulos blancos con borde, para un mundo con mucho detalle detrás),
 `musica` (§7), `cta` (§8) y `caption_texto` (§9). Cada cifra del guion, con su fuente en `fuentes/datos.md`.
 
-**Estilo** (`estilo:`, los `ESTILOS` de `formats/explica.py`): elige el que case con el tono y usa el mismo en toda la
-cuenta, para que se reconozca.
+**Estilo** (`estilo:`, los `ESTILOS` de `formats/explica.py` o la paleta propia de la marca, `estilos_explica` en su
+`production.yaml`, que deja /marca): el de la marca ya viene en la pieza (`pieza_base`); úsalo en toda la cuenta, para
+que se reconozca.
 - `noche`: gris oscuro y acento naranja; va con casi todo (el del ejemplo).
 - `papel`: crema y naranja tostado; dinero, trámites, casa.
 - `pizarra`: verde pizarra y tiza amarilla; aprender algo paso a paso.
@@ -166,9 +167,11 @@ B.guardar(AQUI, escenas, limpiar=True)       # escribe e1.svg… y avisa de los 
 - **Ambientes** de 8 s debajo de una escena (`oficina`, `aula`, `hospital`, `supermercado`, `cafeteria`,
   `aeropuerto`, `metro`, `lluvia`, `olas`, `bosque`, `multitud`…): en una animación que empiece con la escena,
   `sonido: oficina` y `sonido_db: -8`. Suena una vez 8 s (aunque cambie la escena); para más, repítelo ~8 s después.
-- **Música:** `musica: {carpeta: brands/_shared/music/upbeat}` (alegre) o `.../chill` (tranquila); el motor elige una
-  pista de la carpeta. Una concreta: `musica: {archivo: brands/_shared/music/chill/wallpaper.mp3}`. Sin música:
-  `musica: false`. Es CC BY: el crédito se añade solo al texto del post.
+- **Música:** por el tono del vídeo, `musica: {carpeta: brands/_shared/musica, tono: alegre}`. Hay `alegre`, `calma`,
+  `lofi`, `misterio` y `tension` (lista al día: `pieza.py arranque`), y el motor elige una pista de ese tono. Para una
+  concreta, `musica: {archivo: brands/_shared/musica/lofi_1.mp3}`. Las de la marca van en `brands/<marca>/musica/` y
+  se piden con `musica: {carpeta: brands/<marca>/musica, tono: …}`. **Sin música**, `musica: false`: es lo mejor si la
+  vas a poner al subirlo, con un audio de moda de Instagram o TikTok. Las pistas del kit son propias, no llevan crédito.
 
 ## 8. Gancho, bucle y llamada
 - **Gancho en el fotograma 0** (que además es la portada): la palabra clave en pantalla y en la voz, un dato que choque

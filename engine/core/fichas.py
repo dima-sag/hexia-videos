@@ -142,13 +142,21 @@ def nueva(marca: str, pid: str, formato: str, titulo: str, *, angulo: str | None
              "canales": {c: {"estado": "no" if (formato == "largo" and c == "facebook")
                              or (formato == "carrusel" and c != "instagram") else "pendiente"}
                          for c in _canales_marca(marca)}, "notas": ""}
+    # lo que la marca quiere en todas sus piezas (`pieza_base:` en su config/production.yaml: estilo, presentador,
+    # música, voz…; lo escribe /marca en el kit de vídeos, 1-dic-2026). Sin `pieza_base`, la pieza sale como siempre
+    prod = brand_root(marca) / "config" / "production.yaml"
+    base = dict((cargar_yaml(prod) or {}).get("pieza_base") or {}) if prod.exists() else {}
+    video = {"cierre": -0.03, "pausa_max": 0.2, **(base.pop("video", None) or {})}
     cuerpo = (f"# Pieza {pid} · formato {formato}\nformato: {formato}\n"
               + yaml.safe_dump({"ficha": ficha}, allow_unicode=True, sort_keys=False, width=200)
               + f'\nid: "{pid}"\ntitulo: "{titulo}"\n'
               # sin pausas muertas, por defecto en las piezas nuevas (el autor, 24-oct-2026): hueco entre escenas (explica y
               # codi) y silencios de dentro de cada frase. La voz, el modelo, la velocidad y el bucle van en este mismo
               # bloque: un segundo `video:` lo pisaría entero (pieza.py render lo avisa)
-              + "video:\n  cierre: -0.03\n  pausa_max: 0.2\n"
+              + yaml.safe_dump({"video": video}, allow_unicode=True, sort_keys=False, width=200)
+              + (f"# de la marca (pieza_base en brands/{marca}/config/production.yaml)\n"
+                 + yaml.safe_dump(base, allow_unicode=True, sort_keys=False, width=200, default_flow_style=None)
+                 if base else "")
               + f"# … guion del formato (ver engine/production/formats/{formato}.py)\n")
     try:   # toda pieza nueva declara UNA llamada de la lista, la que toca (el autor, 10-nov-2026; docs/CTA.md)
         from scripts import cta as _cta

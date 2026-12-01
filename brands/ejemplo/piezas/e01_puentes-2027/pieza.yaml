@@ -82,7 +82,7 @@ presentador:
     - {expr: euros, momentos: [{en: gratis, expr: aplaude}]}
     - {pos: izda, expr: contento, momentos: [{en: cinco, expr: pulgar}]}
     - {expr: picaro}
-musica: {carpeta: brands/_shared/music/upbeat}
+musica: {carpeta: brands/_shared/musica, tono: alegre}
 caption_linea1: "PUENTES 2027: con 9 días de vacaciones, 31 días libres 🗓️"
 pregunta: "¿Cuál vas a coger? 👇"
 hashtags: ["#puentes2027", "#vacaciones", "#calendariolaboral"]

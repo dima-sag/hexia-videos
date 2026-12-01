@@ -28,21 +28,27 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
 - `/video` y una URL: «replica este reel: https://www.instagram.com/reel/…». Lo baja, lo mide (gancho, ritmo,
   pausas, audio), escribe por qué funcionó y hace una versión tuya mejor, con tus datos comprobados.
 - `/mascota`: crea con él tu propia mascota (concepto, bocetos para elegir, animación 2.5D, voz).
-- «Hazme una marca para mi cuenta de <tema>»: crea `brands/<tu-marca>/` con tu tono, público y voz.
+- `/video` y la URL de una noticia: la pone en pantalla nada más empezar y la mascota la explica.
+- `/marca`: monta tu marca con preguntas (de qué va la cuenta, a quién habla, tono), te enseña paletas de colores
+  para elegir y deja fijados el estilo, la voz, la mascota y la música. Desde ahí, cada vídeo nuevo sale ya con tu marca.
+
+**El orden recomendado:** primero un vídeo con Pip (`/empezar` ya lo hace), luego `/marca` y, cuando quieras, `/mascota`.
+Un vídeo por conversación: al acabar uno, `/clear` y a por el siguiente (todo queda guardado en la carpeta).
 
 ## Estructura
 ```
 engine/                el motor: formatos, render por escenas, voz, mascotas (rig 2.5D)
 scripts/               órdenes: pieza.py (crear, previa, render), analizar_referencia.py, voz, comprobar_kit.py…
-brands/ejemplo/        marca de prueba con la pieza e01_puentes-2027
-brands/_plantilla/     plantilla para tu marca
-brands/_shared/        fuentes, efectos de sonido y música CC BY
+brands/ejemplo/        marca de prueba (Pip) con las piezas e01_puentes-2027 y e02_prompt-viaje
+brands/_plantilla/     la base de tu marca (la copia /marca)
+brands/_shared/        fuentes, efectos de sonido y música del kit
 AGENTS.md / CLAUDE.md  instrucciones para la IA (la receta de una pieza y las reglas)
 MASCOTAS.md            cómo funcionan y cómo se crean las mascotas
 ```
 
 ## Licencias de lo que trae
 - Fuentes de `brands/_shared/fonts/`: Google Fonts (licencia OFL).
-- Música de `brands/_shared/music/`: Kevin MacLeod (incompetech.com), CC BY 4.0. El crédito es obligatorio: ponlo en
-  el texto del post.
+- Música de `brands/_shared/musica/`: pistas instrumentales generadas con Eleven Music para este kit; úsalas en tus
+  vídeos, sin crédito. Si prefieres poner la música al subir el vídeo (un audio de moda de Instagram o TikTok), haz la
+  pieza sin música (`musica: false`; /marca te lo pregunta).
 - Efectos de `brands/_shared/sfx/`: generados con ElevenLabs para este kit; úsalos en tus vídeos.

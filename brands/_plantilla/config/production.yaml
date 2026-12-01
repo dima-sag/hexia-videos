@@ -1,8 +1,11 @@
+# Cómo suenan y cómo se ven los vídeos de la marca. Lo rellena /marca.
 voice:
   provider: elevenlabs
-  voice_id: ""             # el de tu voz en ElevenLabs (Voices → la voz → ID); /arranque te ayuda a elegirla o diseñarla
+  voice_id: ""             # ElevenLabs → Voices → la voz → ID. Sin clave suena la voz gratuita (scripts/voces.py edge)
   voice_name: ""
-  model: "eleven_v3"       # eleven_v3 actúa las etiquetas ([laughs], [whispers]…); eleven_v4 suele sonar más natural: prueba las dos
-hashtags: []
-music:
-  default_mood: "upbeat"
+  model: "eleven_v3"       # eleven_v3 actúa las etiquetas ([laughs], [whispers]…); eleven_v4 suele sonar más natural
+# Paletas de la marca (estilos de `explica`): /marca propone varias y se comparan con scripts/muestra_marca.py
+estilos_explica: {}
+# Lo que lleva cada pieza nueva de la marca (pieza.py nueva lo copia): estilo, mascota, música, velocidad de la voz…
+pieza_base: {}
+hashtags: []             # 2-3 fijos de la marca

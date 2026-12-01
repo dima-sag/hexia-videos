@@ -30,7 +30,7 @@ presentador:
   pos: izda
   escala: 0.66
   y: 1430
-musica: {carpeta: brands/_shared/music/upbeat}
+musica: {carpeta: brands/_shared/musica, tono: alegre}
 escenas:
   - voz: "[excited] Le pides el viaje a la IA y te manda a un museo cerrado."
     svg_archivo: ilustraciones/e1.svg

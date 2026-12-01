@@ -1,10 +1,14 @@
 voice:
   provider: elevenlabs
   # Voz de serie de ElevenLabs (vale con la cuenta gratis). Cuando tengas la tuya, cambia aquí el ID
-  # (ElevenLabs → Voices → la voz → «ID») o pide a Claude que te diseñe una (/mascota, paso de la voz).
+  # (ElevenLabs → Voices → la voz → «ID») o elige otra con scripts/voces.py.
   voice_id: "cgSgspJ2msm6clMCkdW9"
   voice_name: "Jessica (de serie)"
   model: "eleven_v3"
+# lo que lleva cada pieza nueva de ejemplo (pieza.py nueva lo copia): estilo noche, Pip a la izquierda y música alegre
+pieza_base:
+  estilo: noche
+  video: {velocidad: 1.08, loop: true}
+  presentador: {mascota: ejemplo, pos: izda, escala: 0.66, y: 1430}
+  musica: {carpeta: brands/_shared/musica, tono: alegre}
 hashtags: []
-music:
-  default_mood: "upbeat"

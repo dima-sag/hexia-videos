@@ -97,7 +97,9 @@ al empezar; terminal: `cd` a ella y `claude`), para que cargue las instrucciones
 
 Después pregunta, tal cual:
 
-**«¿Me das una idea o la URL de un reel/short?»**
+**«¿Me das una idea o la URL de un reel, un short o una noticia? Lo hacemos con Pip. O, si prefieres, montamos antes tu
+marca (/marca).»**
 
-Con la respuesta, sigue la skill **/video** (`.claude/skills/video/SKILL.md`). Si quiere su propia marca primero,
-créala desde `brands/_plantilla` (nombre y slug, tema, público, tono, idioma, países) antes del vídeo.
+Con una idea o una URL, sigue la skill **/video** (`.claude/skills/video/SKILL.md`) con la marca `ejemplo`. Si quiere
+su marca, sigue **/marca** (`.claude/skills/marca/SKILL.md`). En los dos casos, recuérdale que la instalación ya ha
+gastado bastante conversación: le irá mejor empezar una nueva (`/clear` en Claude Code) y pedirlo ahí.

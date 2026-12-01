@@ -223,6 +223,8 @@ def cmd_arranque(marca: str) -> int:
     out.append(f"mascota: {masc or '—'}" + (f" ({NOMBRES[marca]})" if marca in NOMBRES else "")
                + (f" · en `local`: {MASCOTA_MARCA[marca]}" if marca in MASCOTA_MARCA else ""))
     prod = fichas.cargar_yaml(base / "config" / "production.yaml") if (base / "config" / "production.yaml").exists() else {}
+    if prod.get("pieza_base"):   # lo que `pieza.py nueva` ya mete en cada pieza de la marca (kit de vídeos)
+        out.append("pieza_base (ya va en cada pieza nueva): " + json.dumps(prod["pieza_base"], ensure_ascii=False))
     voces = {}
     if (base / "voces" / "voces.json").exists():
         try:
@@ -272,6 +274,13 @@ def cmd_arranque(marca: str) -> int:
         out.append(f"  sin sonar en las 3 últimas: {len(libres)} de {sum(len(v) for v in tonos.values())}"
                    + "".join(f" · subcarpeta {d.name}/ (cómica de la mascota, solo humor): "
                              f"{', '.join(p.stem for p in sorted(d.glob('*.mp3')))}" for d in sorted(mus.iterdir()) if d.is_dir()))
+    elif any((_REPO_ROOT / "brands" / "_shared" / "musica").glob("*.mp3")):   # la común por tono (kit de vídeos)
+        tonos = {}
+        for p in sorted((_REPO_ROOT / "brands" / "_shared" / "musica").glob("*.mp3")):
+            tonos.setdefault(re.sub(r"_\d+$", "", p.stem), []).append(p.stem)
+        out.append("música común (sin crédito): `musica: {carpeta: brands/_shared/musica, tono: <tono>}` con tono "
+                   + ", ".join(f"{t} ({len(v)})" for t, v in tonos.items())
+                   + " · sin música (la pones al subirlo): `musica: false`")
     else:
         comp = _REPO_ROOT / "brands" / "_shared" / "music"
         carpetas = sorted(d.name for d in comp.iterdir() if d.is_dir() and any(d.glob("*.mp3"))) if comp.exists() else []
