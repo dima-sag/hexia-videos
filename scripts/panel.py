@@ -147,7 +147,28 @@ def estado(marca: str | None) -> dict:
         "edge": {"voz": e.get("CE_VOZ_EDGE") or voice.EDGE_VOZ, "tono": e.get("CE_VOZ_EDGE_TONO") or voice.EDGE_TONO,
                  "ritmo": e.get("CE_VOZ_EDGE_RITMO") or voice.EDGE_RITMO},
         "hay_clave": bool(e.get("ELEVENLABS_API_KEY") or os.environ.get("ELEVENLABS_API_KEY")),
+        "clave_tapada": _tapada(e.get("ELEVENLABS_API_KEY") or os.environ.get("ELEVENLABS_API_KEY", "")),
     }
+
+
+def _tapada(k: str) -> str:
+    """Solo el principio y el final de la clave: nunca sale entera del servidor."""
+    return f"{k[:5]}…{k[-4:]}" if len(k) > 12 else ""
+
+
+def guardar_clave(clave: str) -> dict:
+    """La clave de ElevenLabs pegada en el panel: se comprueba contra ElevenLabs y va a .env (como clave_elevenlabs.py)."""
+    import clave_elevenlabs as ce
+    clave = (clave or "").strip()
+    if not re.fullmatch(r"sk_[A-Za-z0-9]{20,}", clave):
+        raise ValueError("eso no parece una clave de ElevenLabs (empieza por «sk_»): cópiala entera con su botón")
+    ok, texto = ce.comprobar(clave)
+    if not ok:
+        raise ValueError(f"no la he guardado: {texto}")
+    with _cerrojo:
+        ce.guardar(clave)
+    os.environ["ELEVENLABS_API_KEY"] = clave   # para este panel; el motor la lee de .env
+    return {"ok": True, "texto": texto, "tapada": _tapada(clave)}
 
 
 def videos() -> list[dict]:
@@ -505,6 +526,8 @@ class Panel(BaseHTTPRequestHandler):
             if ruta == "/api/activa":
                 ACTIVA.write_text(_marca_valida(d.get("marca", "")) + "\n", encoding="utf-8")
                 return self._json({"ok": True})
+            if ruta == "/api/clave":
+                return self._json(guardar_clave(d.get("clave", "")))
             if ruta == "/api/nueva_marca":
                 return self._json(nueva_marca(d.get("nombre", "")))
             if ruta == "/api/idea":

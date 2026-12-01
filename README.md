@@ -37,7 +37,8 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
 ## El panel (sin chat)
 Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador un panel que no sale de tu ordenador.
 - **Mi marca:** 10 paletas de colores pintadas con tu mascota, la mascota y su lado, la música (con las pistas para
-  escuchar) y la voz (ElevenLabs o la gratuita, con botón de escuchar).
+  escuchar) y la voz: la clave de ElevenLabs (se pega en un campo oculto y se guarda solo en tu ordenador), la voz de
+  tu cuenta (lo que cuenta es su ID; el nombre es para ti) y la gratuita, con botón de escuchar.
 - **Mis vídeos:** verlos, descargarlos y copiar el texto del post.
 - **Ideas:** una idea, el enlace de un vídeo para replicar o el de una noticia, con la plantilla que quieras (o
   automática); al apuntarla se copia la orden para pegarla en el chat. Y crear plantillas nuevas desde vídeos.

@@ -70,6 +70,8 @@ prueba (Microsoft Edge, sin cuenta; si no hay internet, la del sistema). Dile qu
 3. Lanza `scripts\python-gpu.cmd scripts\clave_elevenlabs.py`: la lee del portapapeles, la comprueba con ElevenLabs y
    la guarda en `.env`, enseñando solo el principio y el final. Dile cuántos créditos le quedan.
 4. Si dice que no hay clave en el portapapeles, que la copie otra vez y repite.
+5. Otra forma, sin portapapeles: en el panel (`panel.cmd` → Mi marca → Voz) hay un campo oculto para pegarla; la
+   comprueba y la guarda igual.
 
 ## 6. Primera prueba: Pip sin gastar nada
 `scripts\python-gpu.cmd scripts\probar_mascota.py ejemplo hoja` → enséñale la hoja de expresiones de **Pip**

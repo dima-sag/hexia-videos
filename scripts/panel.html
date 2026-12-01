@@ -6,187 +6,271 @@
 <title>HexIA Vídeos · panel</title>
 <style>
 @font-face{font-family:'Inter';src:url('/archivo?ruta=brands/_shared/fonts/Inter-Variable.ttf');font-weight:100 900}
-:root{--fondo:#f6f5f1;--carta:#ffffff;--tinta:#1d1b2e;--suave:#5f5b6e;--linea:#e3e0d8;--acento:#5b3df5;--acento2:#ede9ff;
-  --ok:#1f9d63;--rojo:#d64545}
+:root{--fondo:#f4f3ef;--carta:#ffffff;--tinta:#1d1b2e;--suave:#625e72;--tenue:#8d899b;--linea:#e4e1d9;--acento:#5b3df5;
+  --acento2:#eeeaff;--ok:#1f9d63;--ok2:#e3f6ec;--rojo:#d64545;--rojo2:#fbe7e7;--sombra:0 1px 2px #1d1b2e0d,0 6px 24px #1d1b2e0a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--tinta);font-family:'Inter',system-ui,sans-serif;font-size:15px}
-header{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;padding:12px 20px;display:flex;gap:16px;
-  align-items:center;flex-wrap:wrap}
-header h1{font-size:18px;margin:0 8px 0 0;font-weight:800;letter-spacing:-.01em}
-nav{display:flex;gap:4px}
-nav button{background:transparent;color:#cfcbe0;border:0;padding:8px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
-nav button.on{background:#ffffff1f;color:#fff}
-.marca-sel{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px}
-select,input,textarea{font:inherit;color:var(--tinta);border:1px solid var(--linea);border-radius:9px;padding:8px 10px;background:#fff}
-header select{background:#ffffff14;color:#fff;border-color:#ffffff33}
-header select option{color:var(--tinta)}
-button.b{font:inherit;font-weight:600;border:1px solid var(--linea);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer}
-button.b:hover{border-color:var(--acento)}
-button.p{background:var(--acento);color:#fff;border-color:var(--acento)}
-main{max-width:1180px;margin:0 auto;padding:20px 20px 110px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45}
+a{color:var(--acento)}
+/* cabecera */
+header{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff}
+.cab{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-right:6px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7b61ff,#3cc6b4);display:inline-block}
+nav{display:flex;gap:2px;background:#ffffff12;border-radius:11px;padding:3px}
+nav button{background:transparent;color:#cfcbe0;border:0;padding:7px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:#fff;color:var(--tinta)}
+.marca-sel{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px;color:#cfcbe0}
+.marca-sel select{background:#ffffff14;color:#fff;border:1px solid #ffffff33;max-width:220px}
+.marca-sel select option{color:var(--tinta)}
+.marca-sel .b{background:#ffffff14;color:#fff;border-color:#ffffff33}
+/* controles */
+input,select,textarea{font:inherit;color:var(--tinta);border:1px solid var(--linea);border-radius:10px;padding:9px 11px;
+  background:#fff;width:100%;min-width:0;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento2)}
+textarea{resize:vertical}
+input[type=range]{padding:0;border:0;box-shadow:none;accent-color:var(--acento)}
+input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--acento)}
+.b{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:10px;
+  padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.b:hover{border-color:var(--acento)}
+.b.p{background:var(--acento);color:#fff;border-color:var(--acento)}
+.b.p:hover{filter:brightness(1.08)}
+.b.peq{padding:6px 10px;font-size:13px}
+/* estructura */
+main{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
 section.tab{display:none}
 section.tab.on{display:block}
-.bloque{background:var(--carta);border:1px solid var(--linea);border-radius:16px;padding:18px 20px;margin:0 0 18px}
-.bloque h2{font-size:17px;margin:0 0 4px}
-.bloque p.ayuda{color:var(--suave);margin:0 0 14px;font-size:14px}
-.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.campos label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--suave)}
-.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
-.op{border:2px solid var(--linea);border-radius:14px;padding:8px;cursor:pointer;background:#fff;position:relative}
-.op.on{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento2)}
-.op .t{font-weight:700;font-size:14px;margin:8px 2px 0}
-.op .d{color:var(--suave);font-size:12px;margin:2px 2px 2px;min-height:30px}
-.marco{width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:9px;position:relative;background:#ddd}
-.marco iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none}
-.etiqueta{position:absolute;top:14px;right:14px;background:var(--acento);color:#fff;font-size:11px;font-weight:700;
-  padding:3px 7px;border-radius:6px}
-.masc img{width:100%;aspect-ratio:920/840;object-fit:contain;background:#f1efe9;border-radius:9px}
-.masc .vacia{width:100%;aspect-ratio:920/840;border-radius:9px;background:#f1efe9;display:grid;place-items:center;color:var(--suave);font-weight:600}
+.bloque{background:var(--carta);border:1px solid var(--linea);border-radius:18px;padding:20px 22px;margin:0 0 18px;box-shadow:var(--sombra)}
+.bloque>h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.bloque>h2 .n{width:24px;height:24px;border-radius:7px;background:var(--acento2);color:var(--acento);font-size:13px;display:grid;place-items:center;flex:none}
+p.ayuda{color:var(--suave);margin:0 0 16px;font-size:14px;max-width:820px}
+.campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.campos.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.campos.c1{grid-template-columns:minmax(0,1fr)}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo>span:first-child{font-size:13px;font-weight:600;color:var(--suave)}
+.campo small{color:var(--tenue);font-size:12px;min-height:16px}
+.ancho{grid-column:1/-1}
 .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pista{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid var(--linea);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.acciones{margin-top:16px}
+/* opciones con muestra */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.op{border:2px solid var(--linea);border-radius:14px;padding:7px;cursor:pointer;background:#fff;position:relative;transition:border-color .15s,box-shadow .15s}
+.op:hover{border-color:#cfc8ff}
+.op.on{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento2)}
+.op.on::after{content:"✓";position:absolute;top:12px;left:12px;width:22px;height:22px;border-radius:50%;background:var(--acento);
+  color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.op .t{font-weight:700;font-size:14px;margin:8px 3px 0}
+.op .d{color:var(--suave);font-size:12px;margin:2px 3px 3px;line-height:1.3}
+.marco{width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:9px;position:relative;background:#ebe8e1}
+.marco::before{content:"cargando…";position:absolute;inset:0;display:grid;place-items:center;color:var(--tenue);font-size:12px}
+.marco iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none;background:transparent}
+.etiqueta{position:absolute;top:13px;right:13px;background:var(--acento);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+.rejilla.masc{grid-template-columns:repeat(auto-fill,minmax(140px,180px))}
+.masc img,.masc .vacia{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f1efe9;border-radius:9px;display:grid;place-items:center;color:var(--suave);font-weight:600;font-size:13px}
+.seg{display:inline-flex;background:#f1efe9;border-radius:10px;padding:3px;gap:2px}
+.seg label{padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;color:var(--suave)}
+.seg input{display:none}
+.seg label:has(input:checked){background:#fff;color:var(--tinta);box-shadow:0 1px 3px #0001}
+/* música */
+.pistas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pista{border:2px solid var(--linea);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .pista.on{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento2)}
-.pista b{min-width:110px}
-.pista audio{height:32px}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:820px){.dos{grid-template-columns:1fr}}
-.lista-voces{max-height:260px;overflow:auto;border:1px solid var(--linea);border-radius:10px;margin-top:10px}
-.lista-voces div{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--linea);font-size:13px}
-.lista-voces div span{flex:1}
+.pista b{font-size:14px}
+.pista audio{width:100%;height:32px}
+/* voz */
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sub{border:1px solid var(--linea);border-radius:14px;padding:16px}
+.sub h3{margin:0 0 4px;font-size:15px}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px}
+.estado.si{background:var(--ok2);color:var(--ok)} .estado.no{background:#f1efe9;color:var(--suave)}
+.lista-voces{max-height:280px;overflow:auto;border:1px solid var(--linea);border-radius:10px;margin-top:10px}
+.lista-voces div{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--linea);font-size:13px;flex-wrap:wrap}
+.lista-voces div span{flex:1;min-width:140px}
+.lista-voces audio{height:28px;width:150px}
+/* barra de guardar */
 .barra-guardar{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--linea);padding:12px 20px;
-  display:flex;gap:14px;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  display:flex;gap:14px;align-items:center;justify-content:center;backdrop-filter:blur(8px);z-index:4}
 .barra-guardar span{color:var(--suave);font-size:14px}
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.video{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
-.video video{width:100%;aspect-ratio:9/16;background:#000;display:block}
-.video .cuerpo{padding:10px 12px}
-.video .cuerpo b{display:block;font-size:14px;line-height:1.25}
-.video .meta{color:var(--suave);font-size:12px;margin:4px 0 8px}
-.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#f1efe9;color:var(--suave)}
-.chip.aprobada{background:#e3f6ec;color:var(--ok)} .chip.descartada{background:#fbe7e7;color:var(--rojo)}
-.idea{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linea)}
-.idea .txt{flex:1} .idea .txt small{color:var(--suave);display:block;margin-top:3px}
+/* vídeos */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.video{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.video video{width:100%;aspect-ratio:9/16;background:#111;display:block}
+.video .cuerpo{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.video .cuerpo b{font-size:14px;line-height:1.25}
+.video .meta{color:var(--suave);font-size:12px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#f1efe9;color:var(--suave);white-space:nowrap}
+.chip.aprobada{background:var(--ok2);color:var(--ok)} .chip.descartada{background:var(--rojo2);color:var(--rojo)}
+/* ideas */
+.idea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--linea)}
+.idea:last-child{border-bottom:0}
+.idea .txt b{display:block}
+.idea .txt small{color:var(--suave);display:block;margin-top:3px;overflow-wrap:anywhere}
+.idea .bts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.casillas{display:flex;flex-wrap:wrap;gap:8px}
+.casillas label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);border-radius:20px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.casillas label:has(input:checked){border-color:var(--acento);background:var(--acento2);color:var(--acento)}
+.orden{margin-top:14px;background:#f7f6f2;border:1px dashed var(--linea);border-radius:12px;padding:12px}
+.orden textarea{background:#fff;font-size:13px}
 .vacio{color:var(--suave);padding:30px;text-align:center}
-#aviso{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;
-  border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90vw}
+#aviso{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;
+  border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90vw;box-shadow:0 8px 30px #0003}
 #aviso.error{background:var(--rojo)}
+#sinServidor{display:none;max-width:640px;margin:60px auto;padding:24px;background:#fff;border-radius:18px;border:1px solid var(--linea)}
+/* pantallas estrechas */
+@media (max-width:900px){.campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .campos,.campos.c2,.dos{grid-template-columns:minmax(0,1fr)}
+  .cab{padding:10px 14px}.marca-sel{margin-left:0;width:100%}.marca-sel select{flex:1;max-width:none}
+  main{padding:16px 12px 120px}.bloque{padding:16px}
+  .rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idea{grid-template-columns:minmax(0,1fr)}.idea .bts{justify-content:flex-start}
+  .barra-guardar span{display:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>HexIA Vídeos</h1>
+<header><div class="cab">
+  <div class="logo"><i></i>HexIA Vídeos</div>
   <nav>
     <button data-tab="marca" class="on">Mi marca</button>
+    <button data-tab="ideas">Nuevo vídeo</button>
     <button data-tab="videos">Mis vídeos</button>
-    <button data-tab="ideas">Ideas</button>
   </nav>
-  <div class="marca-sel">Marca <select id="selMarca"></select>
-    <button class="b" id="btnNueva" style="background:#ffffff14;color:#fff;border-color:#ffffff33">+ Nueva</button></div>
-</header>
+  <div class="marca-sel">Marca <select id="selMarca"></select><button class="b peq" id="btnNueva">+ Nueva</button></div>
+</div></header>
 <div id="aviso"></div>
-<main>
-<!-- MI MARCA -->
+<div id="sinServidor"><h2>Así no se abre el panel</h2><p>Esta página necesita su programa. Ve a la carpeta del kit y haz doble clic en
+  <b>panel.cmd</b> (en Mac, <b>panel.command</b>), o pide a la IA «abre el panel».</p></div>
+
+<main id="principal">
+<!-- ================= MI MARCA ================= -->
 <section class="tab on" id="tab-marca">
   <div class="bloque">
-    <h2>Quién es</h2>
-    <p class="ayuda">La IA lo lee antes de proponer ideas o escribir un guion. Si no sabes qué poner, pídele <b>/marca</b> en el chat y te lo propone.</p>
+    <h2><span class="n">1</span>Quién es</h2>
+    <p class="ayuda">La IA lo lee antes de proponer ideas o escribir un guion. Si no sabes qué poner, pide <b>/marca</b> en el chat y te lo propone.</p>
     <div class="campos">
-      <label>Nombre<input id="f_name"></label>
-      <label>Tipo<select id="f_tipo"><option value="tematica">Cuenta de un tema</option><option value="personal">Marca personal</option></select></label>
-      <label>De qué va (en una frase)<input id="f_mission"></label>
-      <label>A quién habla<input id="f_audience"></label>
-      <label>Tono<input id="f_tone" placeholder="cercano, con humor, directo"></label>
-      <label>País del público<input id="f_primary_market" placeholder="ES, MX, AR…"></label>
-      <label>Temas (separados por comas)<input id="f_temas"></label>
-      <label>Temas que no se tocan<input id="f_temas_no"></label>
-      <label>Hashtags fijos (2-3)<input id="f_hashtags" placeholder="#ahorro, #trucos"></label>
+      <label class="campo"><span>Nombre</span><input id="f_name"></label>
+      <label class="campo"><span>Tipo de cuenta</span><select id="f_tipo"><option value="tematica">Cuenta de un tema</option><option value="personal">Marca personal</option></select></label>
+      <label class="campo"><span>País del público</span><input id="f_primary_market" placeholder="ES, MX, AR…"></label>
+      <label class="campo ancho"><span>De qué va, en una frase</span><input id="f_mission" placeholder="Trucos para ahorrar sin complicarte"></label>
+      <label class="campo"><span>A quién habla</span><input id="f_audience" placeholder="jóvenes que viven solos"></label>
+      <label class="campo"><span>Tono</span><input id="f_tone" placeholder="cercano, con humor, directo"></label>
+      <label class="campo"><span>Hashtags fijos (2-3)</span><input id="f_hashtags" placeholder="#ahorro, #trucos"></label>
+      <label class="campo"><span>Temas (separados por comas)</span><input id="f_temas" placeholder="súper, facturas, viajes"></label>
+      <label class="campo"><span>Temas que no se tocan</span><input id="f_temas_no" placeholder="política, criptos"></label>
     </div>
   </div>
 
   <div class="bloque">
-    <h2>Colores</h2>
-    <p class="ayuda">Elige la paleta de tus vídeos. Así se verá un fotograma, con tu mascota. ¿Ninguna te convence? Pide en el chat «hazme una paleta con estos colores» (/marca) y aparecerá aquí arriba.</p>
+    <h2><span class="n">2</span>Colores</h2>
+    <p class="ayuda">Así se verá un fotograma de tus vídeos, con tu mascota. ¿Ninguna te convence? Pide en el chat «hazme una paleta con estos colores» (/marca) y saldrá aquí la primera, marcada como «tuya».</p>
     <div class="rejilla" id="paletas"></div>
   </div>
 
   <div class="bloque">
-    <h2>Mascota</h2>
-    <p class="ayuda">La que presenta tus vídeos desde una esquina. Para crear la tuya, pide <b>/mascota</b> en el chat; cuando esté, sale aquí.</p>
-    <div class="rejilla" id="mascotas"></div>
-    <div class="fila" style="margin-top:14px">Lado:
-      <label><input type="radio" name="lado" value="izda" checked> izquierda</label>
-      <label><input type="radio" name="lado" value="dcha"> derecha</label></div>
+    <h2><span class="n">3</span>Mascota</h2>
+    <p class="ayuda">La que presenta tus vídeos desde una esquina. Para crear la tuya, pide <b>/mascota</b> en el chat; cuando esté, aparece aquí.</p>
+    <div class="rejilla masc" id="mascotas"></div>
+    <div class="fila acciones"><span style="font-weight:600;color:var(--suave);font-size:13px">Lado</span>
+      <div class="seg"><label><input type="radio" name="lado" value="izda" checked>Izquierda</label><label><input type="radio" name="lado" value="dcha">Derecha</label></div></div>
   </div>
 
   <div class="bloque">
-    <h2>Música</h2>
+    <h2><span class="n">4</span>Música</h2>
     <p class="ayuda">Por el tono de tus vídeos (en cada vídeo se puede cambiar). Sin música, la pones tú al subirlo con un audio de moda de Instagram o TikTok.</p>
-    <div id="musica"></div>
+    <div class="pistas" id="musica"></div>
   </div>
 
   <div class="bloque">
-    <h2>Voz</h2>
+    <h2><span class="n">5</span>Voz</h2>
+    <p class="ayuda">Con clave de ElevenLabs suena la voz buena; sin ella, la gratuita. Elige las dos: si un día no hay clave, el vídeo sale igual.</p>
     <div class="dos">
-      <div>
-        <h3 style="margin:4px 0">ElevenLabs (la buena)</h3>
-        <p class="ayuda" id="elevenAyuda"></p>
-        <div class="campos" style="grid-template-columns:1fr 1fr">
-          <label>Nombre de la voz<input id="v_name"></label>
-          <label>ID de la voz<input id="v_id"></label>
-          <label>Modelo<select id="v_model"><option value="eleven_v3">eleven_v3 (actúa [excited]…)</option><option value="eleven_v4">eleven_v4 (más natural)</option></select></label>
+      <div class="sub">
+        <h3>ElevenLabs <span class="estado no" id="claveEstado">sin clave</span></h3>
+        <p class="ayuda" style="margin-bottom:10px">La cuenta gratis vale para probar (unos 10 minutos de voz al mes, sin uso comercial). Saca la clave en
+          <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io → API keys</a> → «Create API key», cópiala y pégala aquí.
+          Se guarda solo en tu ordenador (archivo <code>.env</code>) y no se vuelve a enseñar.</p>
+        <div class="fila"><input id="clave" type="password" autocomplete="off" placeholder="sk_…" style="flex:1;min-width:160px">
+          <button class="b" id="btnClave">Guardar clave</button></div>
+        <div class="campos c2" style="margin-top:14px">
+          <label class="campo"><span>Voz (ID)</span><input id="v_id" placeholder="cgSgspJ2msm6clMCkdW9"><small>Es lo que cuenta: el código de la voz.</small></label>
+          <label class="campo"><span>Nombre (para ti)</span><input id="v_name"><small>Solo para que sepas cuál es.</small></label>
+          <label class="campo ancho"><span>Modelo</span><select id="v_model"><option value="eleven_v3">eleven_v3: actúa [excited], [whispers]…</option><option value="eleven_v4">eleven_v4: más natural</option></select></label>
         </div>
-        <button class="b" id="btnVocesEleven" style="margin-top:10px">Ver las voces de mi cuenta</button>
+        <div class="fila acciones"><button class="b" id="btnVocesEleven">Elegir de las voces de mi cuenta</button></div>
         <div class="lista-voces" id="vocesEleven" style="display:none"></div>
       </div>
-      <div>
-        <h3 style="margin:4px 0">Voz gratuita (sin clave)</h3>
-        <p class="ayuda">Suena si no hay clave de ElevenLabs. Una por ordenador. Para una mascota, el tono un poco más agudo le da personaje.</p>
-        <div class="campos" style="grid-template-columns:1fr">
-          <label>Voz<select id="e_voz"><option>cargando…</option></select></label>
-          <label>Tono: <span id="e_tono_v"></span><input type="range" id="e_tono" min="-20" max="25" step="1"></label>
-          <label>Ritmo: <span id="e_ritmo_v"></span><input type="range" id="e_ritmo" min="-20" max="25" step="1"></label>
-          <label>Frase de prueba<input id="e_texto" value="¡Hola! Así sonarán tus vídeos. ¿A que mola?"></label>
+      <div class="sub">
+        <h3>Voz gratuita</h3>
+        <p class="ayuda" style="margin-bottom:10px">Suena si no hay clave. Es una por ordenador. Para una mascota, un tono algo más agudo le da personaje.</p>
+        <div class="campos c1">
+          <label class="campo"><span>Voz</span><select id="e_voz"><option>cargando…</option></select></label>
+          <label class="campo"><span>Tono: <b id="e_tono_v"></b></span><input type="range" id="e_tono" min="-20" max="25" step="1"></label>
+          <label class="campo"><span>Ritmo: <b id="e_ritmo_v"></b></span><input type="range" id="e_ritmo" min="-20" max="25" step="1"></label>
+          <label class="campo"><span>Frase de prueba</span><input id="e_texto" value="¡Hola! Así sonarán tus vídeos. ¿A que mola?"></label>
         </div>
-        <div class="fila" style="margin-top:10px"><button class="b" id="btnEscuchar">▶ Escuchar</button><audio id="e_audio" controls style="height:34px;display:none"></audio></div>
+        <div class="fila acciones"><button class="b" id="btnEscuchar">▶ Escuchar</button><audio id="e_audio" controls style="height:34px;display:none;flex:1;min-width:160px"></audio></div>
       </div>
     </div>
-    <label style="display:block;margin-top:16px;font-weight:600">Velocidad de la voz en los vídeos: <span id="vel_v"></span>
-      <input type="range" id="vel" min="0.95" max="1.15" step="0.01" style="width:100%;max-width:420px"></label>
+    <label class="campo" style="margin-top:18px;max-width:440px"><span>Velocidad de la voz en los vídeos: <b id="vel_v"></b></span>
+      <input type="range" id="vel" min="0.95" max="1.15" step="0.01"><small>1,00 pausada · 1,06 lo normal en reels · 1,15 rápida</small></label>
   </div>
 </section>
 
-<!-- VÍDEOS -->
-<section class="tab" id="tab-videos">
-  <div class="bloque"><h2>Mis vídeos</h2><p class="ayuda">Los que ya están renderizados, de todas tus marcas. Descárgalos y súbelos tú; el texto del post se copia con un clic.</p>
-    <div class="videos" id="videos"></div></div>
-</section>
-
-<!-- IDEAS -->
+<!-- ================= NUEVO VÍDEO ================= -->
 <section class="tab" id="tab-ideas">
   <div class="bloque">
-    <h2>Nuevo vídeo</h2>
-    <p class="ayuda">Escribe una idea, pega el enlace de un vídeo que ha funcionado (reel, short, TikTok) o el de una noticia, o las dos cosas. Al apuntarlo se copia la orden: pégala en Claude Code o Antigravity, abierto en la carpeta hexia-videos (mejor en una conversación nueva: <b>/clear</b>). Allí se escribe el guion, se comprueban los datos y se dibuja.</p>
-    <div class="campos" style="grid-template-columns:1fr 1fr">
-      <label>La idea (o lo que quieres contar)<input id="i_titulo" placeholder="3 trucos para ahorrar en el súper"></label>
-      <label>Enlace (opcional): reel, short, TikTok o noticia<input id="i_url" placeholder="https://…"><span id="i_url_tipo" style="font-weight:500;min-height:18px"></span></label>
-      <label>Plantilla<select id="i_formato"></select><span id="i_formato_desc" style="font-weight:500;min-height:18px"></span></label>
-      <label>El giro o el dato que sorprende (opcional)<input id="i_angulo"></label>
+    <h2><span class="n">1</span>Nuevo vídeo</h2>
+    <p class="ayuda">Escribe una idea, pega el enlace de un vídeo que ha funcionado (reel, short, TikTok) o el de una noticia, o las dos cosas. Al apuntarlo se copia la orden: pégala en Claude Code o Antigravity, abierto en la carpeta <b>hexia-videos</b> (mejor en una conversación nueva: <b>/clear</b>).</p>
+    <div class="campos c2">
+      <label class="campo"><span>La idea (o lo que quieres contar)</span><input id="i_titulo" placeholder="3 trucos para ahorrar en el súper"></label>
+      <label class="campo"><span>Enlace (opcional): reel, short, TikTok o noticia</span><input id="i_url" placeholder="https://…"><small id="i_url_tipo"></small></label>
+      <label class="campo"><span>Plantilla</span><select id="i_formato"></select><small id="i_formato_desc"></small></label>
+      <label class="campo"><span>El giro o el dato que sorprende (opcional)</span><input id="i_angulo" placeholder="el 80 % no lo sabe"></label>
     </div>
-    <div class="fila" style="margin-top:12px"><button class="b p" id="btnIdea">Apuntar y copiar la orden</button></div>
-    <div id="i_orden" style="display:none;margin-top:12px">
-      <p class="ayuda" style="margin:0 0 6px">Orden para el chat (ya copiada; si no, cópiala de aquí):</p>
-      <textarea id="i_orden_txt" readonly rows="3" style="width:100%"></textarea>
+    <div class="fila acciones"><button class="b p" id="btnIdea">Apuntar y copiar la orden</button></div>
+    <div class="orden" id="i_orden" style="display:none">
+      <span style="font-size:13px;font-weight:600;color:var(--suave)">Orden para el chat (ya copiada; si no, cópiala de aquí)</span>
+      <textarea id="i_orden_txt" readonly rows="3" style="margin-top:6px"></textarea>
     </div>
   </div>
+
   <div class="bloque">
-    <h2>Nueva plantilla desde vídeos</h2>
-    <p class="ayuda">¿Te gusta cómo están hechos unos vídeos y quieres hacer los tuyos así? Pega 1-3 enlaces del mismo estilo: la IA los mide, saca su estructura (gancho, tramos, ritmo, texto, mascota, música), la mejora y la guarda como plantilla de tu marca. Luego sale arriba, en «Plantilla», con una ★. Se copia la estructura, nunca su arte, sus textos ni su música.</p>
-    <div class="campos" style="grid-template-columns:2fr 1fr">
-      <label>Enlaces (uno por línea)<textarea id="p_urls" rows="3" placeholder="https://www.instagram.com/reel/…"></textarea></label>
-      <label>Nombre de la plantilla<input id="p_nombre" placeholder="Tres errores"><span style="font-weight:500">Y, si quieres, el tema del primer vídeo:</span><input id="p_tema" placeholder="errores al pedir un préstamo"></label>
+    <h2><span class="n">2</span>Nueva plantilla a partir de vídeos</h2>
+    <p class="ayuda">¿Quieres hacer muchos vídeos como unos que has visto? Pega 1-3 enlaces del mismo estilo y marca qué quieres copiar. La IA los mide, saca cómo están hechos, lo mejora y lo guarda como plantilla de tu marca (luego sale con ★ en «Plantilla»). Nunca copia su arte, sus textos ni su música.</p>
+    <div class="campos c2">
+      <label class="campo"><span>Enlaces (uno por línea)</span><textarea id="p_urls" rows="4" placeholder="https://www.instagram.com/reel/…&#10;https://www.tiktok.com/@…"></textarea></label>
+      <div class="campos c1" style="gap:12px">
+        <label class="campo"><span>Nombre de la plantilla</span><input id="p_nombre" placeholder="Tres errores"></label>
+        <label class="campo"><span>Tema del primer vídeo (opcional)</span><input id="p_tema" placeholder="errores al pedir un préstamo"></label>
+      </div>
+      <div class="campo ancho"><span>Qué quieres copiar</span>
+        <div class="casillas" id="p_que">
+          <label><input type="checkbox" value="el tipo de gancho de los 2 primeros segundos" checked>Gancho</label>
+          <label><input type="checkbox" value="la estructura por tramos (qué pasa en cada momento)" checked>Estructura</label>
+          <label><input type="checkbox" value="el ritmo (palabras por segundo y cada cuánto cambia la imagen)" checked>Ritmo</label>
+          <label><input type="checkbox" value="cómo usa el texto en pantalla" checked>Texto en pantalla</label>
+          <label><input type="checkbox" value="el papel del presentador (que hará nuestra mascota)">Presentador</label>
+          <label><input type="checkbox" value="el tono de la música">Tono de la música</label>
+          <label><input type="checkbox" value="el final que enlaza con el principio" checked>Final en bucle</label>
+          <label><input type="checkbox" value="la llamada a comentar o guardar">Llamada a comentar</label>
+        </div>
+      </div>
+      <label class="campo ancho"><span>Instrucciones exactas (opcional)</span>
+        <textarea id="p_instr" rows="3" placeholder="Ej.: copia cómo enseña los 3 errores de menos a más grave, con el número enorme; pero más corto (25 s) y sin la intro del principio."></textarea></label>
     </div>
-    <div class="fila" style="margin-top:12px"><button class="b p" id="btnPlantilla">Copiar la orden para crearla</button></div>
+    <div class="fila acciones"><button class="b p" id="btnPlantilla">Copiar la orden para crearla</button></div>
   </div>
-  <div class="bloque"><h2>Ideas de <span id="ideasMarca"></span></h2><div id="ideas"></div></div>
+
+  <div class="bloque"><h2><span class="n">3</span>Ideas de <span id="ideasMarca"></span></h2><div id="ideas"></div></div>
+</section>
+
+<!-- ================= MIS VÍDEOS ================= -->
+<section class="tab" id="tab-videos">
+  <div class="bloque"><h2>Mis vídeos</h2><p class="ayuda">Los que ya están hechos, de todas tus marcas. Descárgalos y súbelos tú; el texto del post se copia con un clic.</p>
+    <div class="videos" id="videos"></div></div>
 </section>
 </main>
 
@@ -205,12 +289,18 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&
 const archivo = (r, d) => '/archivo?ruta=' + encodeURIComponent(r) + (d ? '&descargar=1' : '');
 const hz = v => (v >= 0 ? '+' : '') + v + 'Hz', pc = v => (v >= 0 ? '+' : '') + v + '%';
 
+// abierto como archivo suelto (doble clic en panel.html): sin el programa no hay datos
+if (location.protocol === 'file:') {
+  $('#principal').style.display = 'none'; $('#barraGuardar').style.display = 'none'; $('#sinServidor').style.display = 'block';
+}
+
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + b.dataset.tab));
   $('#barraGuardar').style.display = b.dataset.tab === 'marca' ? 'flex' : 'none';
   if (b.dataset.tab === 'videos') cargaVideos();
   if (b.dataset.tab === 'ideas') cargaIdeas();
+  window.scrollTo(0, 0);
 });
 
 function lado() { return document.querySelector('input[name=lado]:checked').value; }
@@ -219,7 +309,7 @@ window.addEventListener('resize', escala);
 
 function pintaPaletas() {
   const masc = sel.mascota || '';
-  const ops = [...E.estilos_marca.filter(id => !E.paletas.some(p => p.id === id)).map(id => ({tipo: 'marca', id, nombre: id, desc: 'De tu marca (hecha en el chat)', propia: true})),
+  const ops = [...E.estilos_marca.filter(id => !E.paletas.some(p => p.id === id)).map(id => ({tipo: 'marca', id, nombre: id, desc: 'Hecha en el chat para tu marca', propia: true})),
                ...E.paletas.map(p => ({tipo: 'paleta', ...p})), ...E.motor.map(p => ({tipo: 'motor', ...p}))];
   $('#paletas').innerHTML = ops.map(o => `<div class="op ${sel.estilo && sel.estilo.id === o.id ? 'on' : ''}" data-tipo="${o.tipo}" data-id="${esc(o.id)}">
     <div class="marco"><iframe loading="lazy" src="/muestra?marca=${encodeURIComponent(E.marca)}&tipo=${o.tipo}&id=${encodeURIComponent(o.id)}&mascota=${encodeURIComponent(masc)}&lado=${lado()}"></iframe></div>
@@ -242,7 +332,7 @@ function pintaMusica() {
   const nombres = {alegre: 'Alegre', calma: 'Calma', lofi: 'Lo-fi', misterio: 'Misterio', tension: 'Tensión'};
   const ops = [...Object.entries(E.musica).map(([t, ps]) => ({t, ps})), {t: '', ps: []}];
   $('#musica').innerHTML = ops.map(o => `<div class="pista ${(sel.musica || '') === o.t ? 'on' : ''}" data-t="${o.t}">
-    <b>${o.t ? esc(nombres[o.t] || o.t) : 'Sin música'}</b>${o.t ? o.ps.map(p => `<audio controls preload="none" src="${archivo(p)}"></audio>`).join('') : '<span style="color:var(--suave)">la pongo yo al subir el vídeo</span>'}</div>`).join('');
+    <b>${o.t ? esc(nombres[o.t] || o.t) : 'Sin música'}</b>${o.t ? o.ps.map(p => `<audio controls preload="none" src="${archivo(p)}"></audio>`).join('') : '<span style="color:var(--suave);font-size:13px">La pongo yo al subir el vídeo</span>'}</div>`).join('');
   document.querySelectorAll('#musica .pista').forEach(d => d.onclick = e => { if (e.target.tagName === 'AUDIO') return;
     sel.musica = d.dataset.t || null; document.querySelectorAll('#musica .pista').forEach(x => x.classList.toggle('on', x === d)); });
 }
@@ -255,12 +345,21 @@ async function cargaVozEdge() {
   try {
     const voces = await api('/api/voces_edge');
     $('#e_voz').innerHTML = voces.map(v => `<option value="${v.id}" ${v.id === E.edge.voz ? 'selected' : ''}>${v.pais} · ${v.id.split('-').pop().replace('Neural', '')} (${v.genero === 'Female' ? 'mujer' : 'hombre'})</option>`).join('');
-  } catch (e) { $('#e_voz').innerHTML = `<option value="${esc(E.edge.voz)}">${esc(E.edge.voz)} (sin internet no se pueden listar)</option>`; }
+  } catch (e) { $('#e_voz').innerHTML = `<option value="${esc(E.edge.voz)}">${esc(E.edge.voz)} (sin conexión no se pueden listar)</option>`; }
+}
+
+function pintaClave() {
+  const c = $('#claveEstado');
+  c.className = 'estado ' + (E.hay_clave ? 'si' : 'no');
+  c.textContent = E.hay_clave ? '✓ clave ' + (E.clave_tapada || 'guardada') : 'sin clave';
+  $('#clave').placeholder = E.hay_clave ? 'Para cambiarla, pega otra' : 'sk_…';
+  $('#btnVocesEleven').disabled = !E.hay_clave;
+  $('#btnVocesEleven').title = E.hay_clave ? '' : 'Primero guarda tu clave';
 }
 
 async function carga(marca) {
   E = await api('/api/estado' + (marca ? '?marca=' + encodeURIComponent(marca) : ''));
-  $('#selMarca').innerHTML = E.marcas.map(m => `<option value="${m.slug}" ${m.slug === E.marca ? 'selected' : ''}>${esc(m.nombre)}${m.slug === E.activa ? ' ✓' : ''}</option>`).join('');
+  $('#selMarca').innerHTML = E.marcas.map(m => `<option value="${m.slug}" ${m.slug === E.marca ? 'selected' : ''}>${esc(m.nombre)}</option>`).join('');
   const b = E.brand, pb = E.pieza_base;
   for (const k of ['name', 'mission', 'audience', 'tone', 'primary_market']) $('#f_' + k).value = b[k] || '';
   $('#f_tipo').value = b.tipo === 'personal' ? 'personal' : 'tematica';
@@ -272,9 +371,7 @@ async function carga(marca) {
   document.querySelector(`input[name=lado][value=${pb.presentador && pb.presentador.pos === 'dcha' ? 'dcha' : 'izda'}]`).checked = true;
   sel.musica = pb.musica === false ? null : ((pb.musica || {}).tono || 'alegre');
   $('#v_name').value = E.voice.voice_name || ''; $('#v_id').value = E.voice.voice_id || ''; $('#v_model').value = E.voice.model || 'eleven_v3';
-  $('#elevenAyuda').innerHTML = E.hay_clave ? 'Tienes clave: los vídeos usan esta voz. Elige una de tu cuenta (la muestra es gratis) o pega el ID de otra.'
-    : 'Sin clave de ElevenLabs suena la voz gratuita. Para ponerla: en el chat, «pon mi clave de ElevenLabs» (/empezar, paso 5).';
-  $('#btnVocesEleven').style.display = E.hay_clave ? '' : 'none';
+  pintaClave();
   const vel = (pb.video || {}).velocidad || 1.06; $('#vel').value = vel; $('#vel_v').textContent = vel;
   $('#vel').oninput = () => $('#vel_v').textContent = $('#vel').value;
   pintaMascotas(); pintaPaletas(); pintaMusica(); pintaPlantillas(); cargaVozEdge();
@@ -282,9 +379,15 @@ async function carga(marca) {
 }
 
 document.querySelectorAll('input[name=lado]').forEach(r => r.onchange = pintaPaletas);
-$('#selMarca').onchange = async () => { await api('/api/activa', {marca: $('#selMarca').value}); await carga($('#selMarca').value); aviso('Ahora trabajas con esta marca'); };
+$('#selMarca').onchange = async () => { await api('/api/activa', {marca: $('#selMarca').value}); await carga($('#selMarca').value); aviso('Ahora trabajas con «' + (E.brand.name || E.marca) + '»'); };
 $('#btnNueva').onclick = async () => { const n = prompt('Nombre de la marca nueva (luego la completas aquí o con /marca en el chat):'); if (!n) return;
-  try { const r = await api('/api/nueva_marca', {nombre: n}); await carga(r.marca); aviso('Marca creada y activa'); } catch (e) { aviso(e.message, true); } };
+  try { const r = await api('/api/nueva_marca', {nombre: n}); await carga(r.marca); aviso('Marca creada: complétala y guarda'); } catch (e) { aviso(e.message, true); } };
+
+$('#btnClave').onclick = async () => { const k = $('#clave').value.trim(); if (!k) return aviso('Pega primero la clave', true);
+  $('#btnClave').textContent = 'Comprobando…';
+  try { const r = await api('/api/clave', {clave: k}); $('#clave').value = ''; E.hay_clave = true; E.clave_tapada = r.tapada; pintaClave(); aviso('Clave guardada. ' + r.texto); }
+  catch (e) { aviso(e.message, true); }
+  $('#btnClave').textContent = 'Guardar clave'; };
 
 $('#btnEscuchar').onclick = async () => { $('#btnEscuchar').textContent = '… generando';
   try { const r = await api('/api/muestra_edge', {voz: $('#e_voz').value, tono: hz(+$('#e_tono').value), ritmo: pc(+$('#e_ritmo').value), texto: $('#e_texto').value});
@@ -293,8 +396,8 @@ $('#btnEscuchar').onclick = async () => { $('#btnEscuchar').textContent = '… g
 
 $('#btnVocesEleven').onclick = async () => { const c = $('#vocesEleven'); c.style.display = 'block'; c.innerHTML = '<div>cargando…</div>';
   try { const vs = await api('/api/voces_eleven');
-    c.innerHTML = vs.map(v => `<div><span><b>${esc(v.nombre)}</b> ${esc(v.desc)}</span>${v.muestra ? `<audio controls preload="none" src="${esc(v.muestra)}" style="height:28px;width:150px"></audio>` : ''}<button class="b" data-id="${v.id}" data-n="${esc(v.nombre)}">Elegir</button></div>`).join('') || '<div>No hay voces en tu cuenta</div>';
-    c.querySelectorAll('button').forEach(b => b.onclick = () => { $('#v_id').value = b.dataset.id; $('#v_name').value = b.dataset.n; aviso('Elegida: ' + b.dataset.n + ' (guarda los cambios)'); });
+    c.innerHTML = vs.map(v => `<div><span><b>${esc(v.nombre)}</b><br><span style="color:var(--suave)">${esc(v.desc)}</span></span>${v.muestra ? `<audio controls preload="none" src="${esc(v.muestra)}"></audio>` : ''}<button class="b peq" data-id="${v.id}" data-n="${esc(v.nombre)}">Elegir</button></div>`).join('') || '<div>No hay voces en tu cuenta</div>';
+    c.querySelectorAll('button').forEach(b => b.onclick = () => { $('#v_id').value = b.dataset.id; $('#v_name').value = b.dataset.n; aviso('Elegida: ' + b.dataset.n + '. Pulsa «Guardar cambios»'); });
   } catch (e) { c.innerHTML = `<div>${esc(e.message)}</div>`; } };
 
 $('#btnGuardar').onclick = async () => {
@@ -306,17 +409,17 @@ $('#btnGuardar').onclick = async () => {
       musica: sel.musica, velocidad: +$('#vel').value,
       voice: {voice_id: $('#v_id').value, voice_name: $('#v_name').value, model: $('#v_model').value},
       edge: {voz: $('#e_voz').value, tono: hz(+$('#e_tono').value), ritmo: pc(+$('#e_ritmo').value)}});
-    await carga(E.marca); aviso('Guardado. Los vídeos nuevos de ' + (E.brand.name || E.marca) + ' saldrán así.');
+    await carga(E.marca); aviso('Guardado. Los vídeos nuevos de «' + (E.brand.name || E.marca) + '» saldrán así.');
   } catch (e) { aviso('No se pudo guardar: ' + e.message, true); }
 };
 
 async function cargaVideos() {
   const vs = await api('/api/videos');
   $('#videos').innerHTML = vs.length ? vs.map((v, i) => `<div class="video"><video controls preload="none" ${v.portada ? `poster="${archivo(v.portada)}"` : ''} src="${archivo(v.video)}"></video>
-    <div class="cuerpo"><b>${esc(v.titulo)}</b><div class="meta">${esc(v.marca)} · ${new Date(v.fecha * 1000).toLocaleDateString('es-ES')} · ${v.mb} MB ${v.musica ? '' : '<span class="chip">sin música: pónsela al subir</span>'}</div>
-    <div class="fila"><a class="b" style="text-decoration:none;color:inherit;padding:7px 12px;border:1px solid var(--linea);border-radius:9px;font-weight:600" href="${archivo(v.video, 1)}">Descargar</a>
-    <button class="b" data-copia="${i}">Copiar texto</button><button class="b" data-abre="${esc(v.carpeta)}">Carpeta</button></div></div></div>`).join('')
-    : '<div class="vacio">Aún no hay vídeos. Pide uno en el chat con <b>/video</b> y aparecerá aquí.</div>';
+    <div class="cuerpo"><b>${esc(v.titulo)}</b><div class="meta">${esc(v.marca)} · ${new Date(v.fecha * 1000).toLocaleDateString('es-ES')} · ${v.mb} MB</div>
+    ${v.musica ? '' : '<span class="chip">sin música: pónsela al subir</span>'}
+    <div class="fila"><a class="b peq" href="${archivo(v.video, 1)}">⬇ Descargar</a><button class="b peq" data-copia="${i}">Copiar texto</button><button class="b peq" data-abre="${esc(v.carpeta)}">Carpeta</button></div></div></div>`).join('')
+    : '<div class="vacio">Aún no hay vídeos. Apunta uno en «Nuevo vídeo» y pide al chat que lo haga: aparecerá aquí.</div>';
   document.querySelectorAll('[data-copia]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(vs[+b.dataset.copia].texto || ''); aviso('Texto del post copiado'); });
   document.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => api('/api/abrir', {ruta: b.dataset.abre}).catch(e => aviso(e.message, true)));
 }
@@ -331,10 +434,10 @@ async function cargaIdeas() {
     return `<div class="idea"><span class="chip ${d.estado || ''}">${esc(d.estado || 'propuesta')}</span>
     <div class="txt"><b>${esc(d.titulo || d.id)}</b>
       <small>${tipos[tipo] || ''} · plantilla: ${d.formato ? esc(nombreP(d.formato)) : 'automática'}${d.angulo ? ' · ' + esc(d.angulo) : ''}</small>
-      ${url ? `<small><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.slice(0, 70))}</a></small>` : ''}</div>
-    <button class="b p" data-orden="${i}">Copiar orden para el chat</button>
-    ${d.estado !== 'aprobada' ? `<button class="b" data-est="${i}" data-v="aprobada">Aprobar</button>` : ''}
-    ${d.estado !== 'descartada' ? `<button class="b" data-est="${i}" data-v="descartada">Descartar</button>` : ''}</div>`; }).reverse().join('')
+      ${url ? `<small><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.slice(0, 80))}</a></small>` : ''}</div>
+    <div class="bts"><button class="b p peq" data-orden="${i}">Copiar orden</button>
+    ${d.estado !== 'aprobada' ? `<button class="b peq" data-est="${i}" data-v="aprobada">Aprobar</button>` : ''}
+    ${d.estado !== 'descartada' ? `<button class="b peq" data-est="${i}" data-v="descartada">Descartar</button>` : ''}</div></div>`; }).reverse().join('')
     : '<div class="vacio">Sin ideas todavía. Apunta una arriba o pide a la IA «propón 5 ideas para mi marca».</div>';
   document.querySelectorAll('[data-orden]').forEach(b => b.onclick = () => copiaOrden(is[+b.dataset.orden].orden));
   document.querySelectorAll('[data-est]').forEach(b => b.onclick = async () => { await api('/api/idea_estado', {marca: E.marca, indice: +b.dataset.est, estado: b.dataset.v}); cargaIdeas(); });
@@ -342,7 +445,8 @@ async function cargaIdeas() {
 async function copiaOrden(txt) {
   $('#i_orden').style.display = 'block'; $('#i_orden_txt').value = txt;
   try { await navigator.clipboard.writeText(txt); aviso('Orden copiada: pégala en Claude Code o Antigravity'); }
-  catch (e) { $('#i_orden_txt').select(); aviso('Cópiala del recuadro de arriba (Ctrl+C)'); }
+  catch (e) { $('#i_orden_txt').select(); aviso('Cópiala del recuadro (Ctrl+C)'); }
+  $('#i_orden').scrollIntoView({block: 'nearest', behavior: 'smooth'});
 }
 function pintaPlantillas() {
   $('#i_formato').innerHTML = '<option value="">Automática (la elige la IA)</option>' +
@@ -357,8 +461,12 @@ $('#i_url').oninput = () => { const u = $('#i_url').value.trim();
 $('#btnPlantilla').onclick = () => {
   const urls = $('#p_urls').value.split(/\s+/).filter(u => /^https?:\/\//i.test(u));
   if (!urls.length) return aviso('Pega al menos un enlace (https://…)', true);
-  const nombre = $('#p_nombre').value.trim(), tema = $('#p_tema').value.trim();
-  copiaOrden(`/plantilla Crea una plantilla para la marca ${E.marca}${nombre ? ` llamada «${nombre}»` : ''} a partir de ${urls.length > 1 ? 'estos vídeos' : 'este vídeo'}: ${urls.join(' ')} . Después haz el primer vídeo con ella${tema ? ` sobre: ${tema}` : ' (propónme 3 temas de mi marca)'}.`);
+  const nombre = $('#p_nombre').value.trim(), tema = $('#p_tema').value.trim(), instr = $('#p_instr').value.trim();
+  const que = [...document.querySelectorAll('#p_que input:checked')].map(c => c.value);
+  copiaOrden(`/plantilla Crea una plantilla para la marca ${E.marca}${nombre ? ` llamada «${nombre}»` : ''} a partir de ${urls.length > 1 ? 'estos vídeos' : 'este vídeo'}: ${urls.join(' ')} — `
+    + (que.length ? `Quiero copiar: ${que.join('; ')}. ` : '')
+    + (instr ? `Instrucciones: ${instr} ` : '')
+    + `Después haz el primer vídeo con ella${tema ? ` sobre: ${tema}` : ' (propónme 3 temas de mi marca)'}.`);
 };
 $('#btnIdea').onclick = async () => { try {
   const r = await api('/api/idea', {marca: E.marca, titulo: $('#i_titulo').value, angulo: $('#i_angulo').value, url: $('#i_url').value, formato: $('#i_formato').value});
@@ -366,7 +474,7 @@ $('#btnIdea').onclick = async () => { try {
   $('#i_titulo').value = $('#i_angulo').value = $('#i_url').value = ''; $('#i_url_tipo').textContent = ''; cargaIdeas();
 } catch (e) { aviso(e.message, true); } };
 
-carga().catch(e => aviso('No se pudo cargar: ' + e.message, true));
+if (location.protocol !== 'file:') carga().catch(e => aviso('No se pudo cargar: ' + e.message, true));
 </script>
 </body>
 </html>
