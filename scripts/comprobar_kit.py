@@ -94,8 +94,13 @@ def main() -> int:
     filas.append(("FFmpeg", ok, txt))
     ok, txt = _chromium() if not faltan else (False, "antes, los paquetes")
     filas.append(("Chromium", ok, txt))
+    creado = False
+    if not ENV.exists() and (RAIZ / ".env.example").exists():   # sin clave también hace falta: marca la instalación hecha
+        ENV.write_text((RAIZ / ".env.example").read_text(encoding="utf-8"), encoding="utf-8")
+        creado = True
     env = _env()
-    filas.append((".env", ENV.exists(), "existe" if ENV.exists() else "falta (copia .env.example como .env)"))
+    filas.append((".env", ENV.exists(), ("creado desde .env.example" if creado else "existe") if ENV.exists()
+                  else "falta (copia .env.example como .env)"))
     clave = env.get("ELEVENLABS_API_KEY", "")
     # sin clave no es un fallo: el kit sigue con la voz gratuita de prueba (Edge; si no, la del sistema)
     filas.append(("Voz", True, "ElevenLabs (clave puesta; no se enseña)" if clave else
