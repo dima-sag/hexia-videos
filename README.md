@@ -29,6 +29,8 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
   pausas, audio), escribe por qué funcionó y hace una versión tuya mejor, con tus datos comprobados.
 - `/mascota`: crea con él tu propia mascota (concepto, bocetos para elegir, animación 2.5D, voz).
 - `/video` y la URL de una noticia: la pone en pantalla nada más empezar y la mascota la explica.
+- `/plantilla` y 1-3 enlaces de vídeos del mismo estilo: saca cómo están hechos (gancho, tramos, ritmo, texto,
+  música), lo mejora y lo guarda como plantilla tuya para hacer más vídeos así con otros temas.
 - `/marca`: monta tu marca con preguntas (de qué va la cuenta, a quién habla, tono), te enseña paletas de colores
   para elegir y deja fijados el estilo, la voz, la mascota y la música. Desde ahí, cada vídeo nuevo sale ya con tu marca.
 
@@ -37,7 +39,8 @@ Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador
 - **Mi marca:** 10 paletas de colores pintadas con tu mascota, la mascota y su lado, la música (con las pistas para
   escuchar) y la voz (ElevenLabs o la gratuita, con botón de escuchar).
 - **Mis vídeos:** verlos, descargarlos y copiar el texto del post.
-- **Ideas:** apuntarlas y copiar la orden para pegarla en el chat.
+- **Ideas:** una idea, el enlace de un vídeo para replicar o el de una noticia, con la plantilla que quieras (o
+  automática); al apuntarla se copia la orden para pegarla en el chat. Y crear plantillas nuevas desde vídeos.
 
 Lo que guardas vale para los vídeos nuevos. El guion, los datos y los dibujos se hacen en el chat.
 

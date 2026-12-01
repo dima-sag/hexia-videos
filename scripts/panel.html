@@ -163,13 +163,28 @@ section.tab.on{display:block}
 <!-- IDEAS -->
 <section class="tab" id="tab-ideas">
   <div class="bloque">
-    <h2>Nueva idea</h2>
-    <p class="ayuda">Apúntala aquí y copia la orden: pégala en Claude Code o Antigravity, abierto en la carpeta hexia-videos (mejor en una conversación nueva: <b>/clear</b>). Allí se escribe el guion, se comprueban los datos y se dibuja.</p>
-    <div class="campos" style="grid-template-columns:2fr 2fr auto;align-items:end">
-      <label>La idea<input id="i_titulo" placeholder="3 trucos para ahorrar en el súper"></label>
+    <h2>Nuevo vídeo</h2>
+    <p class="ayuda">Escribe una idea, pega el enlace de un vídeo que ha funcionado (reel, short, TikTok) o el de una noticia, o las dos cosas. Al apuntarlo se copia la orden: pégala en Claude Code o Antigravity, abierto en la carpeta hexia-videos (mejor en una conversación nueva: <b>/clear</b>). Allí se escribe el guion, se comprueban los datos y se dibuja.</p>
+    <div class="campos" style="grid-template-columns:1fr 1fr">
+      <label>La idea (o lo que quieres contar)<input id="i_titulo" placeholder="3 trucos para ahorrar en el súper"></label>
+      <label>Enlace (opcional): reel, short, TikTok o noticia<input id="i_url" placeholder="https://…"><span id="i_url_tipo" style="font-weight:500;min-height:18px"></span></label>
+      <label>Plantilla<select id="i_formato"></select><span id="i_formato_desc" style="font-weight:500;min-height:18px"></span></label>
       <label>El giro o el dato que sorprende (opcional)<input id="i_angulo"></label>
-      <button class="b p" id="btnIdea">Apuntar</button>
     </div>
+    <div class="fila" style="margin-top:12px"><button class="b p" id="btnIdea">Apuntar y copiar la orden</button></div>
+    <div id="i_orden" style="display:none;margin-top:12px">
+      <p class="ayuda" style="margin:0 0 6px">Orden para el chat (ya copiada; si no, cópiala de aquí):</p>
+      <textarea id="i_orden_txt" readonly rows="3" style="width:100%"></textarea>
+    </div>
+  </div>
+  <div class="bloque">
+    <h2>Nueva plantilla desde vídeos</h2>
+    <p class="ayuda">¿Te gusta cómo están hechos unos vídeos y quieres hacer los tuyos así? Pega 1-3 enlaces del mismo estilo: la IA los mide, saca su estructura (gancho, tramos, ritmo, texto, mascota, música), la mejora y la guarda como plantilla de tu marca. Luego sale arriba, en «Plantilla», con una ★. Se copia la estructura, nunca su arte, sus textos ni su música.</p>
+    <div class="campos" style="grid-template-columns:2fr 1fr">
+      <label>Enlaces (uno por línea)<textarea id="p_urls" rows="3" placeholder="https://www.instagram.com/reel/…"></textarea></label>
+      <label>Nombre de la plantilla<input id="p_nombre" placeholder="Tres errores"><span style="font-weight:500">Y, si quieres, el tema del primer vídeo:</span><input id="p_tema" placeholder="errores al pedir un préstamo"></label>
+    </div>
+    <div class="fila" style="margin-top:12px"><button class="b p" id="btnPlantilla">Copiar la orden para crearla</button></div>
   </div>
   <div class="bloque"><h2>Ideas de <span id="ideasMarca"></span></h2><div id="ideas"></div></div>
 </section>
@@ -262,7 +277,7 @@ async function carga(marca) {
   $('#btnVocesEleven').style.display = E.hay_clave ? '' : 'none';
   const vel = (pb.video || {}).velocidad || 1.06; $('#vel').value = vel; $('#vel_v').textContent = vel;
   $('#vel').oninput = () => $('#vel_v').textContent = $('#vel').value;
-  pintaMascotas(); pintaPaletas(); pintaMusica(); cargaVozEdge();
+  pintaMascotas(); pintaPaletas(); pintaMusica(); pintaPlantillas(); cargaVozEdge();
   if (document.querySelector('#tab-ideas.on')) cargaIdeas();
 }
 
@@ -309,19 +324,47 @@ async function cargaVideos() {
 async function cargaIdeas() {
   $('#ideasMarca').textContent = E.brand.name || E.marca;
   const is = await api('/api/ideas?marca=' + encodeURIComponent(E.marca));
-  $('#ideas').innerHTML = is.length ? is.map((d, i) => `<div class="idea"><span class="chip ${d.estado || ''}">${esc(d.estado || 'propuesta')}</span>
-    <div class="txt"><b>${esc(d.titulo || d.id)}</b>${d.angulo ? `<small>${esc(d.angulo)}</small>` : ''}</div>
+  const tipos = {video: '🎬 vídeo', noticia: '📰 noticia', idea: '💡 idea'};
+  const nombreP = id => (E.plantillas.find(p => p.id === id) || {nombre: id}).nombre;
+  $('#ideas').innerHTML = is.length ? is.map((d, i) => { const url = d.referencia || d.noticia || '';
+    const tipo = d.tipo || (d.referencia ? 'video' : (d.noticia ? 'noticia' : 'idea'));
+    return `<div class="idea"><span class="chip ${d.estado || ''}">${esc(d.estado || 'propuesta')}</span>
+    <div class="txt"><b>${esc(d.titulo || d.id)}</b>
+      <small>${tipos[tipo] || ''} · plantilla: ${d.formato ? esc(nombreP(d.formato)) : 'automática'}${d.angulo ? ' · ' + esc(d.angulo) : ''}</small>
+      ${url ? `<small><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.slice(0, 70))}</a></small>` : ''}</div>
     <button class="b p" data-orden="${i}">Copiar orden para el chat</button>
     ${d.estado !== 'aprobada' ? `<button class="b" data-est="${i}" data-v="aprobada">Aprobar</button>` : ''}
-    ${d.estado !== 'descartada' ? `<button class="b" data-est="${i}" data-v="descartada">Descartar</button>` : ''}</div>`).reverse().join('')
+    ${d.estado !== 'descartada' ? `<button class="b" data-est="${i}" data-v="descartada">Descartar</button>` : ''}</div>`; }).reverse().join('')
     : '<div class="vacio">Sin ideas todavía. Apunta una arriba o pide a la IA «propón 5 ideas para mi marca».</div>';
-  document.querySelectorAll('[data-orden]').forEach(b => b.onclick = async () => { const d = is[+b.dataset.orden];
-    await navigator.clipboard.writeText(`/video Haz el vídeo de mi idea «${d.titulo}»${d.angulo ? ` (${d.angulo})` : ''} para la marca ${E.marca}`);
-    aviso('Orden copiada: pégala en Claude Code o Antigravity'); });
+  document.querySelectorAll('[data-orden]').forEach(b => b.onclick = () => copiaOrden(is[+b.dataset.orden].orden));
   document.querySelectorAll('[data-est]').forEach(b => b.onclick = async () => { await api('/api/idea_estado', {marca: E.marca, indice: +b.dataset.est, estado: b.dataset.v}); cargaIdeas(); });
 }
-$('#btnIdea').onclick = async () => { try { await api('/api/idea', {marca: E.marca, titulo: $('#i_titulo').value, angulo: $('#i_angulo').value});
-  $('#i_titulo').value = $('#i_angulo').value = ''; cargaIdeas(); aviso('Idea apuntada'); } catch (e) { aviso(e.message, true); } };
+async function copiaOrden(txt) {
+  $('#i_orden').style.display = 'block'; $('#i_orden_txt').value = txt;
+  try { await navigator.clipboard.writeText(txt); aviso('Orden copiada: pégala en Claude Code o Antigravity'); }
+  catch (e) { $('#i_orden_txt').select(); aviso('Cópiala del recuadro de arriba (Ctrl+C)'); }
+}
+function pintaPlantillas() {
+  $('#i_formato').innerHTML = '<option value="">Automática (la elige la IA)</option>' +
+    E.plantillas.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)}${p.duracion ? ' · ' + esc(p.duracion) : ''}</option>`).join('');
+  const desc = () => { const p = E.plantillas.find(x => x.id === $('#i_formato').value);
+    $('#i_formato_desc').textContent = p ? p.desc : 'La IA mira tu idea o el enlace y elige la que mejor encaje.'; };
+  $('#i_formato').onchange = desc; desc();
+}
+$('#i_url').oninput = () => { const u = $('#i_url').value.trim();
+  $('#i_url_tipo').textContent = !u ? '' : /^https?:\/\/([a-z0-9-]+\.)*(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch)\//i.test(u)
+    ? '🎬 Vídeo: lo baja, lo mide y hace tu versión mejor' : (/^https?:\/\//i.test(u) ? '📰 Noticia: la enseña al empezar y la mascota la explica' : 'Tiene que empezar por https://'); };
+$('#btnPlantilla').onclick = () => {
+  const urls = $('#p_urls').value.split(/\s+/).filter(u => /^https?:\/\//i.test(u));
+  if (!urls.length) return aviso('Pega al menos un enlace (https://…)', true);
+  const nombre = $('#p_nombre').value.trim(), tema = $('#p_tema').value.trim();
+  copiaOrden(`/plantilla Crea una plantilla para la marca ${E.marca}${nombre ? ` llamada «${nombre}»` : ''} a partir de ${urls.length > 1 ? 'estos vídeos' : 'este vídeo'}: ${urls.join(' ')} . Después haz el primer vídeo con ella${tema ? ` sobre: ${tema}` : ' (propónme 3 temas de mi marca)'}.`);
+};
+$('#btnIdea').onclick = async () => { try {
+  const r = await api('/api/idea', {marca: E.marca, titulo: $('#i_titulo').value, angulo: $('#i_angulo').value, url: $('#i_url').value, formato: $('#i_formato').value});
+  await copiaOrden(r.orden);
+  $('#i_titulo').value = $('#i_angulo').value = $('#i_url').value = ''; $('#i_url_tipo').textContent = ''; cargaIdeas();
+} catch (e) { aviso(e.message, true); } };
 
 carga().catch(e => aviso('No se pudo cargar: ' + e.message, true));
 </script>

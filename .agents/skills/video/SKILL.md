@@ -63,6 +63,12 @@ que no vienen en el kit.
 - **lista** (cosas o sitios con foto) · **ranking** (cuenta atrás) · **meses** o **puentes** (calendario) ·
   **comparativa** (dos o más cosas frente a frente) · **noticia_recorte** (una noticia con su captura).
 - Si nada encaja, explica a medida dentro de `explica` (dibujos propios por escena).
+- **Plantillas de la marca** (`brands/<marca>/plantillas/*/plantilla.yaml`, las crea /plantilla desde vídeos que
+  funcionan): si la orden pide una («Plantilla de mi marca: X») o la idea encaja con una, léela con su pieza `modelo` y
+  síguela tramo a tramo (estructura, ritmo, música), con `plantilla: <id>` en `pieza.yaml`. Van antes que el catálogo.
+- Si la orden trae «Plantilla: X (tipo `x` del catálogo)», usa esa. Si dice que la elijas tú, elige y di por qué en
+  una línea.
+- Si quiere repetir el estilo de un vídeo en muchos vídeos (no solo copiar uno), propón **/plantilla**.
 
 ## D. Datos
 Haz una lista de las afirmaciones del guion y su nivel:

@@ -143,7 +143,7 @@ def estado(marca: str | None) -> dict:
         "hashtags": prod.get("hashtags") or [],
         "paletas": [{"id": k, "nombre": v.get("nombre", k), "desc": v.get("desc", "")} for k, v in _paletas().items()],
         "motor": [{"id": k, "nombre": n, "desc": dsc} for k, (n, dsc) in MOTOR.items()],
-        "mascotas": _mascotas(), "musica": _musica(),
+        "mascotas": _mascotas(), "musica": _musica(), "plantillas": plantillas(m),
         "edge": {"voz": e.get("CE_VOZ_EDGE") or voice.EDGE_VOZ, "tono": e.get("CE_VOZ_EDGE_TONO") or voice.EDGE_TONO,
                  "ritmo": e.get("CE_VOZ_EDGE_RITMO") or voice.EDGE_RITMO},
         "hay_clave": bool(e.get("ELEVENLABS_API_KEY") or os.environ.get("ELEVENLABS_API_KEY")),
@@ -169,7 +169,9 @@ def videos() -> list[dict]:
 
 
 def ideas(marca: str) -> list[dict]:
-    return _yaml(BRANDS / _marca_valida(marca) / "ideas" / "ideas.yaml").get("ideas") or []
+    m = _marca_valida(marca)
+    lista = _yaml(BRANDS / m / "ideas" / "ideas.yaml").get("ideas") or []
+    return [{**i, "orden": orden(m, i)} for i in lista]
 
 
 # ---------- cambios ----------
@@ -267,19 +269,88 @@ def nueva_marca(nombre: str) -> dict:
     return {"ok": True, "marca": slug}
 
 
-def nueva_idea(marca: str, titulo: str, angulo: str) -> dict:
+VIDEO_URL = re.compile(r"(?i)^https?://([a-z0-9-]+\.)*(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch)/")
+
+
+def plantillas(marca: str | None = None) -> list[dict]:
+    """Para elegir en «Ideas»: primero las plantillas propias de la marca (brands/<marca>/plantillas/<id>/plantilla.yaml,
+    las crea /plantilla a partir de vídeos que funcionan; id `marca:<id>`) y luego los tipos listos del catálogo
+    (engine/production/formats/catalogo.yaml)."""
+    propias = []
+    if marca:
+        for f in sorted((BRANDS / marca / "plantillas").glob("*/plantilla.yaml")):
+            d = _yaml(f)
+            propias.append({"id": f"marca:{f.parent.name}", "nombre": f"★ {d.get('nombre') or f.parent.name}",
+                            "desc": d.get("desc", ""), "duracion": d.get("duracion", ""), "propia": True})
+    cat = _yaml(RAIZ / "engine" / "production" / "formats" / "catalogo.yaml").get("tipos") or []
+    return propias + [{"id": t["id"], "nombre": t.get("nombre", t["id"]), "desc": t.get("descripcion", ""),
+                       "duracion": t.get("duracion", "")} for t in cat if t.get("estado") == "listo"]
+
+
+def tipo_url(url: str) -> str:
+    return "video" if VIDEO_URL.match(url) else "noticia"
+
+
+def orden(marca: str, idea: dict) -> str:
+    """La orden para pegar en el chat (Claude Code o Antigravity) con lo que se apuntó en el panel."""
+    nombres = {t["id"]: t["nombre"].lstrip("★ ") for t in plantillas(marca)}
+    f = str(idea.get("formato") or "")
+    if f.startswith("marca:"):
+        plantilla = (f"Plantilla de mi marca: {nombres.get(f, f[6:])} "
+                     f"(brands/{marca}/plantillas/{f[6:]}/plantilla.yaml y su pieza modelo).")
+    elif f:
+        plantilla = f"Plantilla: {nombres.get(f, f)} (tipo `{f}` del catálogo)."
+    else:
+        plantilla = "Plantilla: elígela tú (las de mi marca primero, si encaja alguna; si no, el catálogo) y dime por qué."
+    giro = f" Giro o dato: {idea['angulo']}." if idea.get("angulo") else ""
+    extra = f" Lo que quiero contar: {idea['titulo']}." if idea.get("titulo") and idea.get("titulo_propio") else ""
+    if idea.get("referencia"):
+        base = f"/video Replica este vídeo para la marca {marca}: {idea['referencia']}"
+    elif idea.get("noticia"):
+        base = f"/video Haz un vídeo comentando esta noticia para la marca {marca}: {idea['noticia']}"
+    else:
+        base = f"/video Haz el vídeo de mi idea «{idea.get('titulo', '')}» para la marca {marca}"
+        extra = ""
+    sep = " —" if idea.get("referencia") or idea.get("noticia") else "."   # sin un punto pegado al enlace
+    return f"{base}{sep}{extra}{giro} {plantilla} (Idea {idea.get('id', '')} de brands/{marca}/ideas/ideas.yaml.)"
+
+
+def nueva_idea(marca: str, titulo: str, angulo: str, url: str = "", formato: str = "") -> dict:
     m = _marca_valida(marca)
-    if not titulo.strip():
-        raise ValueError("escribe la idea")
+    titulo, angulo, url, formato = titulo.strip(), angulo.strip(), url.strip(), formato.strip()
+    if url and not re.match(r"(?i)^https?://\S+$", url):
+        raise ValueError("el enlace tiene que empezar por http:// o https://")
+    if not titulo and not url:
+        raise ValueError("escribe la idea o pega un enlace")
+    if formato and formato not in {t["id"] for t in plantillas(m)}:
+        raise ValueError(f"no hay plantilla «{formato}»")
+    tipo = tipo_url(url) if url else "idea"
     p = BRANDS / m / "ideas" / "ideas.yaml"
     with _cerrojo:
         d = _yaml(p)
-        lista = d.setdefault("ideas", []) or []
+        lista = d.get("ideas") or []
         d["ideas"] = lista
-        lista.append({"id": f"i{len(lista) + 1:02d}", "titulo": titulo.strip(), "estado": "aprobada",
-                      **({"angulo": angulo.strip()} if angulo.strip() else {}), "origen": "panel"})
-        _guarda_yaml(p, d, "# Ideas de la marca: propuesta | aprobada | descartada (las del panel entran aprobadas).\n")
-    return {"ok": True}
+        usados = {str(i.get("id")) for i in lista}
+        n = len(lista) + 1
+        while f"i{n:02d}" in usados:
+            n += 1
+        idea = {"id": f"i{n:02d}",
+                "titulo": titulo or ("Réplica de " if tipo == "video" else "Noticia: ") + re.sub(r"(?i)^https?://(www\.)?", "", url)[:60],
+                "estado": "aprobada", "tipo": tipo}
+        if titulo and url:
+            idea["titulo_propio"] = True
+        if url:
+            idea["referencia" if tipo == "video" else "noticia"] = url
+        if formato:
+            idea["formato"] = formato
+        if angulo:
+            idea["angulo"] = angulo
+        idea["origen"] = "panel"
+        lista.append(idea)
+        _guarda_yaml(p, d, "# Ideas de la marca: propuesta | aprobada | descartada (las del panel entran aprobadas).\n"
+                           "# tipo: idea | video (referencia: URL a replicar) | noticia (noticia: URL) · formato: la plantilla\n"
+                           "# del catálogo (sin él, la elige la IA)\n")
+    return {"ok": True, "orden": orden(m, idea), "tipo": tipo}
 
 
 def estado_idea(marca: str, indice: int, nuevo: str) -> dict:
@@ -437,7 +508,8 @@ class Panel(BaseHTTPRequestHandler):
             if ruta == "/api/nueva_marca":
                 return self._json(nueva_marca(d.get("nombre", "")))
             if ruta == "/api/idea":
-                return self._json(nueva_idea(d.get("marca", ""), d.get("titulo", ""), d.get("angulo", "")))
+                return self._json(nueva_idea(d.get("marca", ""), d.get("titulo", ""), d.get("angulo", ""),
+                                             d.get("url", ""), d.get("formato", "")))
             if ruta == "/api/idea_estado":
                 return self._json(estado_idea(d.get("marca", ""), int(d.get("indice", -1)), d.get("estado", "")))
             if ruta == "/api/muestra_edge":
