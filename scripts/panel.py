@@ -51,6 +51,18 @@ MOTOR = {"noche": ("Noche", "Gris noche y naranja: el de Pip"), "pizarra": ("Piz
          "pop": ("Pop", "Colores vivos, desenfadado")}
 _cerrojo = threading.Lock()
 _voces_edge: list[dict] | None = None
+_version: dict = {"n": 0, "titulos": [], "mirado": False}
+
+
+def mira_version() -> None:
+    """En segundo plano al abrir el panel: ¿hay versión nueva del kit en GitHub? (scripts/actualizar.py)"""
+    try:
+        import actualizar
+        n, titulos = actualizar.novedades()
+        _version.update(n=n, titulos=titulos[:8])
+    except Exception:  # noqa: BLE001  (sin internet o sin git: no se avisa)
+        pass
+    _version["mirado"] = True
 
 
 # ---------- utilidades ----------
@@ -505,6 +517,8 @@ class Panel(BaseHTTPRequestHandler):
                 return self._json(videos())
             if u.path == "/api/ideas":
                 return self._json(ideas(q.get("marca", "")))
+            if u.path == "/api/version":
+                return self._json(_version)
             if u.path == "/api/voces_edge":
                 return self._json(voces_edge())
             if u.path == "/api/voces_eleven":
@@ -574,6 +588,7 @@ def main() -> int:
         return 1
     url = f"http://127.0.0.1:{srv.server_port}/"
     print(f"Panel en {url}  (solo en este ordenador). Para cerrarlo, cierra esta ventana o pulsa Ctrl+C.", flush=True)
+    threading.Thread(target=mira_version, daemon=True).start()
     if not a.sin_abrir:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:

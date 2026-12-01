@@ -10,9 +10,15 @@ de un vídeo que ha funcionado, y te prepara el guion, comprueba los datos, dibu
 en tu ordenador; lo subes tú a tus redes.
 
 ## Instalación en una frase
-Abre Claude Code (o Antigravity) en tu carpeta de Documentos y pega esto:
+1. Crea una carpeta **vacía** para tus vídeos, por ejemplo `Documentos\hexia-videos` (sin tildes ni espacios).
+2. Abre **Claude Code** en esa carpeta: en la app de escritorio, pestaña Code y elige la carpeta; en la terminal, `cd` a
+   ella y `claude`. (O Antigravity con esa carpeta abierta.)
+3. Pega esto:
 
-> Clona https://github.com/dima-sag/hexia-videos en mi carpeta de Documentos, entra en ella y sigue las instrucciones de .claude/skills/empezar/SKILL.md
+> Clona https://github.com/dima-sag/hexia-videos en esta misma carpeta y sigue las instrucciones de .claude/skills/empezar/SKILL.md
+
+Hace falta Claude Code (o Antigravity): instala programas y crea archivos en tu ordenador. El chat normal de Claude
+(claude.ai o la pestaña Chat de la app) no puede. A partir de ahí, abre siempre Claude Code en esa misma carpeta.
 
 `/empezar` comprueba qué tienes y, con tu permiso, instala Python 3.12, FFmpeg y lo demás, te ayuda a sacar la clave de
 ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**, la mascota de ejemplo. Tarda unos
@@ -48,6 +54,11 @@ Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador
   automática); al apuntarla se copia la orden para pegarla en el chat. Y crear plantillas nuevas desde vídeos.
 
 Lo que guardas vale para los vídeos nuevos. El guion, los datos y los dibujos se hacen en el chat.
+
+## Actualizar
+Cuando haya mejoras (el panel lo avisa), doble clic en **`actualizar.cmd`** (Mac: `actualizar.command`) o dile a la IA
+«actualiza el kit». Tus marcas, vídeos, ideas y tu clave no se tocan; si habías cambiado algún archivo del kit, se
+guarda una copia en `.copias/` y se te devuelve tu versión.
 
 **El orden recomendado:** primero un vídeo con Pip (`/empezar` ya lo hace), luego `/marca` y, cuando quieras, `/mascota`.
 Un vídeo por conversación: al acabar uno, `/clear` y a por el siguiente (todo queda guardado en la carpeta).

@@ -94,8 +94,9 @@ Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo. Cuént
 `panel.cmd` de la carpeta del kit (Mac: `panel.command`) para ver sus vídeos, elegir colores, mascota, música y voz de
 su marca, y apuntar ideas.
 
-Si esta sesión no se abrió dentro de la carpeta del kit (p. ej. se abrió en Documentos y clonaste desde ahí), dile que
-**la próxima vez abra Claude Code directamente en la carpeta `hexia-videos`** (app de escritorio: elegir esa carpeta
+Lo normal es que haya clonado el kit en la misma carpeta donde abrió Claude Code (la frase dice «en esta misma
+carpeta»): entonces, la próxima vez, que abra Claude Code en esa misma carpeta y ya. Si la carpeta no estaba vacía y lo
+clonaste en una subcarpeta `hexia-videos`, dile que **la próxima vez abra Claude Code directamente en esa subcarpeta** (app de escritorio: elegir esa carpeta
 al empezar; terminal: `cd` a ella y `claude`), para que cargue las instrucciones del kit y las órdenes /video y
 /mascota. En esta sesión, sigue tú los archivos de las skills (`.claude/skills/<nombre>/SKILL.md`) y lee `AGENTS.md`.
 

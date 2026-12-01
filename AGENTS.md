@@ -128,9 +128,11 @@ arréglalo.
 - **Claves:** nunca en el chat ni en git. `.env` está en `.gitignore`.
 
 ## Actualizar el kit
-Si el usuario pide «actualiza el kit»: `git stash push -u -m antes-de-actualizar`, `git pull`, `git stash pop` (sus
-marcas y piezas se quedan; si hay conflicto en un archivo suyo, gana el suyo). Después, `pip install -r
-requirements.txt` con el Python de `.venv` por si cambió algo, y `scripts\python-gpu.cmd scripts\comprobar_kit.py`.
+Si el usuario pide «actualiza el kit»: `scripts\python-gpu.cmd scripts\actualizar.py` (es lo mismo que el doble clic en
+`actualizar.cmd`). Guarda en `.copias/<fecha>/` los archivos del kit que haya cambiado, baja lo nuevo, le devuelve lo
+suyo (si el kit cambió el mismo archivo, gana el suyo y la versión nueva queda al lado), reinstala paquetes si cambiaron
+y lanza la comprobación. Sus marcas, piezas, ideas y `.env` no se tocan. Si sale «NO», lee el error y ayúdale; no
+borres nada suyo para resolverlo.
 
 ## Política de YouTube
 YouTube desmonetiza los canales con contenido «mass-produced or repetitive»: nada de plantillas idénticas entre vídeos
