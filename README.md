@@ -1,6 +1,8 @@
-<p align="center"><a href="https://hexia.es"><img src="docs/hexia-videos.png" alt="HexIA Vídeos" width="640"></a></p>
+<p align="center"><a href="https://hexia.es"><img src="docs/hexia-videos.png" alt="hexia.es Vídeos" width="640"></a></p>
 
-# HexIA Vídeos: vídeos cortos con mascota, hechos con IA
+# hexia.es Vídeos: vídeos cortos con mascota, hechos con IA
+
+Un kit gratuito de **[hexia.es](https://hexia.es)**.
 
 Haz Reels, Shorts y TikToks con una **mascota animada que habla**, ilustraciones que se mueven al ritmo de la voz,
 subtítulos, música y efectos, **hablando con Claude Code** (o con Gemini en Antigravity). Le das una idea, o el enlace

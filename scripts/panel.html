@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HexIA Vídeos · panel</title>
+<title>hexia.es Vídeos · panel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,3 94,27 94,73 50,97 6,73 6,27' fill='%23FFD60A'/%3E%3Cpolygon points='40,32 70,50 40,68' fill='%2314161A'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Inter';src:url('/archivo?ruta=brands/_shared/fonts/Inter-Variable.ttf');font-weight:100 900}
@@ -46,7 +46,7 @@ input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--acento)}
 .b.p:hover{filter:brightness(1.04);border-color:var(--tinta)}
 .b.peq{padding:6px 10px;font-size:13px}
 /* estructura */
-main{max-width:1180px;margin:0 auto;padding:22px 20px 120px}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 10px}
 section.tab{display:none}
 section.tab.on{display:block}
 .bloque{background:var(--carta);border:1px solid var(--linea);border-radius:18px;padding:20px 22px;margin:0 0 18px;box-shadow:var(--sombra)}
@@ -126,6 +126,10 @@ p.ayuda{color:var(--suave);margin:0 0 16px;font-size:14px;max-width:820px}
 #aviso{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;
   border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90vw;box-shadow:0 8px 30px #0003}
 #aviso.error{background:var(--rojo)}
+footer{max-width:1180px;margin:0 auto;padding:6px 20px 110px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  color:var(--suave);font-size:13px}
+footer .hex{width:20px;height:23px;background:var(--marca);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none}
+footer a{font-weight:700}
 #sinServidor{display:none;max-width:640px;margin:60px auto;padding:24px;background:#fff;border-radius:18px;border:1px solid var(--linea)}
 /* pantallas estrechas */
 @media (max-width:900px){.campos{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -141,7 +145,7 @@ p.ayuda{color:var(--suave);margin:0 0 16px;font-size:14px;max-width:820px}
 </head>
 <body>
 <header><div class="cab">
-  <a class="logo" href="https://hexia.es" target="_blank" rel="noopener" title="hexia.es"><span class="hex">IA</span><span class="nom">HexIA <b>Vídeos</b></span></a>
+  <a class="logo" href="https://hexia.es" target="_blank" rel="noopener" title="hexia.es"><span class="hex">IA</span><span class="nom">hexia.es <b>Vídeos</b></span></a>
   <nav>
     <button data-tab="marca" class="on">Mi marca</button>
     <button data-tab="ideas">Nuevo vídeo</button>
@@ -283,6 +287,8 @@ p.ayuda{color:var(--suave);margin:0 0 16px;font-size:14px;max-width:820px}
     <div class="videos" id="videos"></div></div>
 </section>
 </main>
+<footer><span class="hex"></span><span>Kit gratuito de <a href="https://hexia.es" target="_blank" rel="noopener">hexia.es</a>: guías de IA
+  paso a paso y en español, cada dato con su fuente.</span><a href="https://hexia.es" target="_blank" rel="noopener">Ir a hexia.es ↗</a></footer>
 
 <div class="barra-guardar" id="barraGuardar"><span>Los cambios valen para los vídeos <b>nuevos</b>.</span><button class="b p" id="btnGuardar">Guardar cambios</button></div>
 
