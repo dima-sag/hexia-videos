@@ -1,22 +1,28 @@
-"""Actualiza el kit a la última versión SIN tocar lo tuyo, y sin IA.
+"""Actualiza el kit a la última versión sin perder lo tuyo, y sin IA. Solo se actualiza cuando tú lo pides.
 
     doble clic en actualizar.cmd (Windows) o actualizar.command (Mac)
-    scripts\\python-gpu.cmd scripts\\actualizar.py              # actualizar
+    scripts\\python-gpu.cmd scripts\\actualizar.py              # actualizar (pregunta si has cambiado código del kit)
+    scripts\\python-gpu.cmd scripts\\actualizar.py --si         # sin preguntar (lo usa la IA tras tu OK)
     scripts\\python-gpu.cmd scripts\\actualizar.py --comprobar  # solo mirar si hay versión nueva (no cambia nada)
+    scripts\\python-gpu.cmd scripts\\actualizar.py --deshacer   # volver a como estaba antes de la última actualización
 
-Lo tuyo se queda como está:
-- tus marcas, piezas, vídeos, ideas, plantillas y mascotas nuevas (archivos que el kit no trae): no se tocan;
-- tu `.env` (la clave) y tu marca activa: no van en git, no se tocan;
-- los archivos del kit que hayas cambiado (p. ej. la marca de prueba guardada desde el panel): antes de nada se copian
-  en `.copias/<fecha>/`; se aparta el cambio, se baja lo nuevo y se te devuelve. Si el kit también cambió ese archivo,
-  gana TU versión, y la nueva queda al lado en `.copias/<fecha>/` para que la mires.
-Después reinstala los paquetes si han cambiado y lanza la comprobación del kit.
+Qué pasa con lo tuyo:
+- tus marcas, piezas, vídeos, ideas, plantillas, mascotas y archivos nuevos (los que el kit no trae): no se tocan;
+- tu `.env` (la clave) y tu marca activa: no se tocan;
+- los archivos del kit que hayas cambiado: antes de nada se copian en `.copias/<fecha>/`. Se aparta el cambio, se baja
+  lo nuevo y se te devuelve. Si el kit cambió esas mismas líneas:
+    · en tus DATOS (marcas, configuración, textos: .yaml, .md, .txt…) gana TU versión; la nueva queda en la copia;
+    · en el CÓDIGO (.py, .js, .html…, y todo engine/ y scripts/) gana la versión NUEVA, que es la que encaja con el
+      resto del kit; la tuya queda en la copia y `REAPLICAR.md` dice cómo pedirle a la IA que vuelva a ponerla.
+Después reinstala los paquetes si han cambiado y lanza la comprobación del kit. Para no ver el aviso de versión nueva
+en el panel: `CE_KIT_SIN_AVISOS=1` en `.env`.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import hashlib
+import json
 import shutil
 import subprocess
 import sys
@@ -27,6 +33,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 RAIZ = Path(__file__).resolve().parents[1]
 COPIAS = RAIZ / ".copias"
+CODIGO = {".py", ".js", ".html", ".css", ".cmd", ".command", ".ps1", ".sh"}
 
 
 def git(*args: str, check: bool = False) -> subprocess.CompletedProcess:
@@ -34,6 +41,10 @@ def git(*args: str, check: bool = False) -> subprocess.CompletedProcess:
     if check and r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {(r.stderr or r.stdout).strip()[:400]}")
     return r
+
+
+def es_codigo(ruta: str) -> bool:
+    return Path(ruta).suffix.lower() in CODIGO or ruta.startswith(("engine/", "scripts/")) or ruta == "scripts/python-gpu"
 
 
 def _huella(p: Path) -> str:
@@ -59,9 +70,7 @@ def _modificados() -> list[str]:
     out = []
     for linea in git("status", "--porcelain", "--untracked-files=no").stdout.splitlines():
         ruta = linea[3:].strip().strip('"')
-        if " -> " in ruta:
-            ruta = ruta.split(" -> ")[-1]
-        out.append(ruta)
+        out.append(ruta.split(" -> ")[-1])
     return out
 
 
@@ -72,7 +81,16 @@ def _stash_ref(sha: str) -> str | None:
     return None
 
 
-def actualizar() -> int:
+def _pregunta(texto: str) -> bool:
+    if not sys.stdin or not sys.stdin.isatty():
+        return False
+    try:
+        return input(texto).strip().lower() in ("s", "si", "sí", "y", "yes")
+    except EOFError:
+        return False
+
+
+def actualizar(si: bool) -> int:
     if not (RAIZ / ".git").exists():
         print("NO: esta carpeta no es una copia de git del kit (¿la descargaste en .zip?). Vuelve a instalarlo con la frase "
               "del README; tus marcas puedes copiarlas luego a mano.")
@@ -91,9 +109,21 @@ def actualizar() -> int:
     for t in titulos[:15]:
         print(f"  · {t}")
 
+    mods = _modificados()
+    codigo = [m for m in mods if es_codigo(m)]
+    if codigo and not si:
+        print(f"\nHas cambiado {len(codigo)} archivo(s) de código del kit: " + ", ".join(codigo[:8])
+              + (" …" if len(codigo) > 8 else ""))
+        print("Si actualizas y la versión nueva cambió esas mismas líneas, se queda la nueva y la tuya se guarda en .copias/"
+              " para que tu IA la vuelva a aplicar (MIS_CAMBIOS.md le ayuda). Si prefieres seguir con tu versión, di que no.")
+        if not _pregunta("¿Actualizar? (s/n): "):
+            print("No he cambiado nada. (Para actualizar sin preguntar: actualizar.py --si)")
+            return 2
+
     sello = dt.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     copia = COPIAS / sello
-    mods = _modificados()
+    copia.mkdir(parents=True, exist_ok=True)
+    antes = git("rev-parse", "HEAD", check=True).stdout.strip()
     sha = None
     if mods:
         print(f"Guardando una copia de {len(mods)} archivo(s) del kit que has cambiado en .copias/{sello}/ …")
@@ -104,6 +134,8 @@ def actualizar() -> int:
                 shutil.copy2(o, copia / r)
         git("stash", "push", "-m", f"hexia-videos: antes de actualizar {sello}", check=True)
         sha = git("rev-parse", "stash@{0}", check=True).stdout.strip()
+    (copia / "estado.json").write_text(json.dumps({"antes": antes, "cambiados": mods, "stash": sha}, indent=1),
+                                       encoding="utf-8")
 
     req_antes = _huella(RAIZ / "requirements.txt")
     r = git("merge", "--ff-only", f"origin/{rama}")
@@ -128,41 +160,97 @@ def actualizar() -> int:
             return 1
     print("OK: kit actualizado.")
 
+    reaplicar = []
     if sha:
         r = git("stash", "apply", sha)
         conflictos = git("diff", "--name-only", "--diff-filter=U").stdout.split()
         if r.returncode != 0 or conflictos:
+            suyos = []
             for c in conflictos:
-                nueva = copia / (c + ".version-nueva")
-                nueva.parent.mkdir(parents=True, exist_ok=True)
-                git_show = git("show", f"origin/{rama}:{c}")
-                nueva.write_text(git_show.stdout, encoding="utf-8")
-                if (copia / c).exists():
-                    shutil.copy2(copia / c, RAIZ / c)        # gana la tuya
+                if es_codigo(c):                      # código: la nueva; la suya, para reaplicar
+                    git("checkout", f"origin/{rama}", "--", c)
+                    reaplicar.append(c)
+                else:                                 # datos: la suya; la nueva, al lado
+                    nueva = copia / (c + ".version-nueva")
+                    nueva.parent.mkdir(parents=True, exist_ok=True)
+                    nueva.write_text(git("show", f"origin/{rama}:{c}").stdout, encoding="utf-8")
+                    if (copia / c).exists():
+                        shutil.copy2(copia / c, RAIZ / c)
+                    suyos.append(c)
                 git("reset", "-q", "--", c)
-            print(f"En {len(conflictos)} archivo(s) que también cambió el kit he dejado TU versión; la nueva está al lado, "
-                  f"en .copias/{sello}/ (acaba en .version-nueva): " + ", ".join(conflictos))
+            git("reset", "-q")                        # nada «preparado» a medias
+            if suyos:
+                print(f"En {len(suyos)} archivo(s) de datos que también cambió el kit he dejado TU versión; la nueva está "
+                      f"en .copias/{sello}/ (acaba en .version-nueva): " + ", ".join(suyos))
             print("Tus cambios siguen además guardados en git (git stash list), por si hiciera falta.")
-            git("reset", "-q")          # nada «preparado» a medias: lo tuyo queda como cambios normales
         else:
             if ref := _stash_ref(sha):
                 git("stash", "drop", ref)
             print("OK: tus cambios en archivos del kit, devueltos.")
+    if reaplicar:
+        (copia / "REAPLICAR.md").write_text(
+            "# Cambios tuyos para volver a aplicar\n\n"
+            f"La actualización del {sello} cambió estas mismas líneas de código, así que se ha quedado la versión nueva.\n"
+            "Tu versión de cada archivo está en esta carpeta, con la misma ruta:\n\n"
+            + "".join(f"- `{c}`\n" for c in reaplicar)
+            + "\nPídele a la IA: «vuelve a aplicar mis cambios de "
+            f".copias/{sello} sobre la versión nueva del kit (mira MIS_CAMBIOS.md y REAPLICAR.md)».\n", encoding="utf-8")
+        print(f"\nEn {len(reaplicar)} archivo(s) de código que también cambió el kit se ha quedado la versión NUEVA: "
+              + ", ".join(reaplicar))
+        print(f"Tu versión está en .copias/{sello}/. Para recuperar tu función, dile a la IA: «vuelve a aplicar mis "
+              f"cambios de .copias/{sello} sobre la versión nueva (mira MIS_CAMBIOS.md)».")
 
     if _huella(RAIZ / "requirements.txt") != req_antes:
         print("Han cambiado los paquetes: instalando (unos minutos)…")
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(RAIZ / "requirements.txt")], check=False)
         subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=False)
     print("\nComprobando el kit:")
-    subprocess.run([sys.executable, str(RAIZ / "scripts" / "comprobar_kit.py")], check=False)
+    ok = subprocess.run([sys.executable, str(RAIZ / "scripts" / "comprobar_kit.py")], check=False).returncode == 0
+    if not ok:
+        print(f"\nAlgo no va después de actualizar. Dile a la IA: «el kit falla después de actualizar; revisa "
+              f".copias/{sello}» o, para volver a como estabas: actualizar.py --deshacer")
     print("\nListo. Si tenías el panel abierto, ciérralo y vuelve a abrirlo (panel.cmd) para ver lo nuevo.")
+    return 0
+
+
+def deshacer() -> int:
+    """Vuelve a la versión de antes de la última actualización, con tus archivos como estaban entonces."""
+    copias = sorted(p for p in COPIAS.glob("*/estado.json")) if COPIAS.exists() else []
+    if not copias:
+        print("NO: no hay ninguna actualización que deshacer (.copias/ está vacía).")
+        return 1
+    ultima = copias[-1].parent
+    estado = json.loads(copias[-1].read_text(encoding="utf-8"))
+    print(f"Volviendo a como estaba antes de la actualización del {ultima.name}…")
+    # lo cambiado desde entonces, por si acaso, a otra copia
+    resguardo = COPIAS / (ultima.name + "_deshecho")
+    for r in _modificados():
+        if (RAIZ / r).is_file():
+            (resguardo / r).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(RAIZ / r, resguardo / r)
+    git("checkout", "--", ".")
+    r = git("reset", "-q", "--keep", estado["antes"])
+    if r.returncode != 0:
+        print("NO: no he podido volver atrás: " + (r.stderr or r.stdout)[:400])
+        return 1
+    for c in estado.get("cambiados") or []:
+        if (ultima / c).is_file():
+            (RAIZ / c).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ultima / c, RAIZ / c)
+    ultima.rename(COPIAS / (ultima.name + "_deshecha"))
+    print("OK: estás en la versión de antes, con tus cambios. (Lo que tenías justo ahora quedó en "
+          f".copias/{resguardo.name}/.) Para volver a actualizar más adelante: actualizar.cmd")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--comprobar", action="store_true", help="solo dice si hay versión nueva")
+    ap.add_argument("--si", action="store_true", help="no preguntar aunque hayas cambiado código del kit")
+    ap.add_argument("--deshacer", action="store_true", help="volver a como estaba antes de la última actualización")
     a = ap.parse_args()
+    if a.deshacer:
+        return deshacer()
     if a.comprobar:
         try:
             n, titulos = novedades()
@@ -171,7 +259,7 @@ def main() -> int:
             return 1
         print(f"Hay {n} cambio(s) nuevo(s): " + "; ".join(titulos[:10]) if n else "Ya tienes la última versión.")
         return 10 if n else 0
-    return actualizar()
+    return actualizar(a.si)
 
 
 if __name__ == "__main__":

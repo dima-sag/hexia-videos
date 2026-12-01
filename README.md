@@ -56,9 +56,14 @@ Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador
 Lo que guardas vale para los vídeos nuevos. El guion, los datos y los dibujos se hacen en el chat.
 
 ## Actualizar
-Cuando haya mejoras (el panel lo avisa), doble clic en **`actualizar.cmd`** (Mac: `actualizar.command`) o dile a la IA
-«actualiza el kit». Tus marcas, vídeos, ideas y tu clave no se tocan; si habías cambiado algún archivo del kit, se
-guarda una copia en `.copias/` y se te devuelve tu versión.
+El kit es tuyo: pídele a la IA las funciones que te falten y adáptalo a lo que necesites (las apunta en
+`MIS_CAMBIOS.md`). Nada se actualiza solo. Cuando haya mejoras, el panel lo avisa y tú decides: doble clic en
+**`actualizar.cmd`** (Mac: `actualizar.command`) o «actualiza el kit» a la IA.
+- Tus marcas, vídeos, ideas, archivos nuevos y tu clave no se tocan.
+- Si cambiaste archivos del kit, antes se guarda una copia en `.copias/`. Si la versión nueva cambió esas mismas
+  líneas, en tus datos gana lo tuyo y en el código la versión nueva; tu IA puede volver a aplicar tus cambios.
+- Si has tocado código, te pregunta antes. Y si algo no te convence, `actualizar.py --deshacer` te devuelve a como
+  estabas. ¿No quieres ni el aviso? `CE_KIT_SIN_AVISOS=1` en `.env`.
 
 **El orden recomendado:** primero un vídeo con Pip (`/empezar` ya lo hace), luego `/marca` y, cuando quieras, `/mascota`.
 Un vídeo por conversación: al acabar uno, `/clear` y a por el siguiente (todo queda guardado en la carpeta).

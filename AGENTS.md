@@ -127,12 +127,27 @@ arréglalo.
   3-4). Un render a la vez.
 - **Claves:** nunca en el chat ni en git. `.env` está en `.gitignore`.
 
+## Cambiar el kit (es suyo: que lo adapte)
+El usuario puede pedirte funciones nuevas o cambios en el código del kit. Hazlos, con estas reglas:
+- **Lo nuevo, en archivos nuevos** siempre que se pueda (un script propio en `scripts/`, una mascota, un formato, un
+  bloque), tocando lo mínimo de los archivos que trae el kit: así las actualizaciones no chocan con lo suyo.
+- **Apunta cada cambio en `MIS_CAMBIOS.md`** (en la raíz; créalo si no existe): fecha, archivos, qué hace y por qué.
+  Es lo que te permite volver a aplicarlo si una actualización trae otra versión de esos archivos.
+- Después de cambiar algo, `scripts\python-gpu.cmd scripts\comprobar_kit.py` y una vista previa de una pieza.
+- **Nunca `git push` ni commits a este repositorio**: es del autor del kit y no tiene permiso. Si quiere copia de lo
+  suyo en internet, que haga un *fork* en su cuenta de GitHub o que copie la carpeta.
+
 ## Actualizar el kit
-Si el usuario pide «actualiza el kit»: `scripts\python-gpu.cmd scripts\actualizar.py` (es lo mismo que el doble clic en
-`actualizar.cmd`). Guarda en `.copias/<fecha>/` los archivos del kit que haya cambiado, baja lo nuevo, le devuelve lo
-suyo (si el kit cambió el mismo archivo, gana el suyo y la versión nueva queda al lado), reinstala paquetes si cambiaron
-y lanza la comprobación. Sus marcas, piezas, ideas y `.env` no se tocan. Si sale «NO», lee el error y ayúdale; no
-borres nada suyo para resolverlo.
+Solo cuando el usuario lo pide (el panel avisa si hay versión nueva; `CE_KIT_SIN_AVISOS=1` en `.env` lo apaga). Si
+pide «actualiza el kit»: `scripts\python-gpu.cmd scripts\actualizar.py --comprobar` y cuéntale qué trae. Si ha cambiado
+código del kit (mira `MIS_CAMBIOS.md` y `git status`), explícale que en lo que choque se quedará la versión nueva y la
+suya irá a `.copias/` para reaplicarla; con su OK, `scripts\python-gpu.cmd scripts\actualizar.py --si`.
+- En sus datos (marcas, configuración, textos) gana lo suyo; en el código, la versión nueva. Sus marcas, piezas,
+  ideas, archivos nuevos y `.env` no se tocan.
+- Si deja `REAPLICAR.md` en `.copias/<fecha>/`, vuelve a aplicar sus cambios sobre la versión nueva (con
+  `MIS_CAMBIOS.md` sabes qué hacía cada uno) y comprueba el kit.
+- Para volver a como estaba: `scripts\python-gpu.cmd scripts\actualizar.py --deshacer`.
+- Si sale «NO», lee el error y ayúdale; nunca borres nada suyo para resolverlo.
 
 ## Política de YouTube
 YouTube desmonetiza los canales con contenido «mass-produced or repetitive»: nada de plantillas idénticas entre vídeos

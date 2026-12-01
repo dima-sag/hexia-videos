@@ -56,6 +56,9 @@ _version: dict = {"n": 0, "titulos": [], "mirado": False}
 
 def mira_version() -> None:
     """En segundo plano al abrir el panel: ¿hay versión nueva del kit en GitHub? (scripts/actualizar.py)"""
+    if (_env().get("CE_KIT_SIN_AVISOS") or os.environ.get("CE_KIT_SIN_AVISOS", "")).strip() in ("1", "si", "sí", "true"):
+        _version["mirado"] = True
+        return
     try:
         import actualizar
         n, titulos = actualizar.novedades()
