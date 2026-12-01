@@ -88,7 +88,9 @@ Pide OK y lanza en una sola orden el render y la revisión:
   su mascota más adelante. Sin clave, es la voz de prueba de Edge (se cambia en `.env`: `CE_VOZ_EDGE`, `CE_VOZ_EDGE_TONO`).
 
 ## 8. Cierre
-Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo.
+Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo. Cuéntale que tiene un **panel**: doble clic en
+`panel.cmd` de la carpeta del kit (Mac: `panel.command`) para ver sus vídeos, elegir colores, mascota, música y voz de
+su marca, y apuntar ideas.
 
 Si esta sesión no se abrió dentro de la carpeta del kit (p. ej. se abrió en Documentos y clonaste desde ahí), dile que
 **la próxima vez abra Claude Code directamente en la carpeta `hexia-videos`** (app de escritorio: elegir esa carpeta

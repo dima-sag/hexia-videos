@@ -14,6 +14,9 @@ skills están en `.claude/skills/` (Claude Code) y repetidas en `.agents/skills/
 - Para hacer un vídeo desde una idea, desde la URL de un reel/short/TikTok que ha funcionado o desde la URL de una
   noticia: **/video**.
 - Para crear la marca propia (de qué va la cuenta, a quién habla, tono, colores, voz, mascota, música): **/marca**.
+- **El panel** (`panel.cmd`, o `scripts\python-gpu.cmd scripts\panel.py`; Mac: `panel.command`) deja al usuario
+  cambiar su marca sin chat (paleta entre 10, mascota, música, voz), ver y descargar sus vídeos y apuntar ideas. Escribe
+  en los mismos archivos que /marca. Si lo pide, lánzalo en segundo plano; no hace falta pararlo.
 - Para crear la mascota propia: **/mascota** (guía técnica en `MASCOTAS.md`). Mientras, se usa **Pip**
   (`mascota: ejemplo`).
 

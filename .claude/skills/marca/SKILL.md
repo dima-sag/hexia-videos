@@ -10,6 +10,10 @@ Al acabar, `brands/<slug>/` tiene quién es la marca (`config/brand.yaml`), cóm
 todos los vídeos. Desde ahí, `pieza.py nueva` mete solo en cada pieza el estilo, la mascota, la música y la velocidad de
 la voz.
 
+Lo mismo se puede tocar sin chat en el **panel** (`panel.cmd`): 10 paletas listas (`brands/_shared/paletas.yaml`),
+mascota, música y voz. Aquí, en el chat, está lo que el panel no hace: proponer nombre, tono, temas e ideas, y una
+paleta a medida con sus colores. Si solo quiere elegir entre las listas, mándale al panel.
+
 Lanzador: Windows `scripts\python-gpu.cmd`, Mac `scripts/python-gpu`. Reglas:
 - **Una cosa cada vez**, con propuestas concretas para elegir (3 opciones y la recomendada primero), no preguntas
   abiertas. Si no sabe algo, propón tú y sigue.
@@ -36,8 +40,9 @@ Lanzador: Windows `scripts\python-gpu.cmd`, Mac `scripts/python-gpu`. Reglas:
 Crea la marca: copia `brands/_plantilla/` a `brands/<slug>/` y rellena `config/brand.yaml` con lo de arriba.
 
 ## 2. Colores (paleta)
-1. Si ya tiene colores de marca (en hex o «verde botella y crema»), parte de ellos. Si no, propón **3 paletas** ligadas
-   al tema y al tono (una oscura, una clara y una atrevida, por ejemplo), cada una con un nombre corto.
+1. Si ya tiene colores de marca (en hex o «verde botella y crema»), parte de ellos. Si no, mira las 10 de
+   `brands/_shared/paletas.yaml` y propón las 3 que mejor casen con el tema y el tono (o retócalas), cada una con un
+   nombre corto.
 2. Escríbelas en `config/production.yaml`, en `estilos_explica:` (nombre → estilo). Cada estilo lleva:
    - `fondo` (un degradado `radial-gradient(ellipse 120% 85% at 50% 38%, A 0%, B 60%, C 100%)`), `texto`, `fuerte`
      (títulos) y `acento` (la palabra clave);

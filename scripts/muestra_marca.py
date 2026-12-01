@@ -49,30 +49,57 @@ def _titulo(t: str) -> str:
     return "".join(f'<span style="color:var(--acento)">{p}</span>' if i % 2 else p for i, p in enumerate(partes))
 
 
-def _pagina(est: dict, titulo: str, frase: str, mascota: str | None, lado: str = "izda") -> str:
+def _html_mascota(mascota: str, extra_svg: str = "") -> tuple[str, str]:
+    """(svg, script) de la mascota congelada en un gesto de saludo, con los pies en (0, 0) de su viewBox."""
+    import importlib
+    from engine.production.mascotas import DEFS
+    mod = importlib.import_module(f"engine.production.mascotas.{mascota}")
+    svg = (f'<svg width="0" height="0" style="position:absolute">{DEFS}</svg>'
+           f'<svg id="masc" viewBox="-460 -780 920 840" {extra_svg}>{mod.svg("MASC")}</svg>')
+    js = (f"<script>{mod.js()}\nconst e = EXPR.saluda ? 'saluda' : (EXPR.idea ? 'idea' : Object.keys(EXPR)[0]);\n"
+          "crearMascota(document.querySelector('#masc .MASC')).pose({x: 0, y: 0, t: 0.3, quieto: 1, centroX: 0, ...ex(e)});"
+          "</script>")
+    return svg, js
+
+
+def png_mascota(mascota: str, dest: Path) -> Path:
+    """La mascota sola, en PNG transparente de 920x840 (pies abajo en el centro, en y=780). Para el panel."""
+    from playwright.sync_api import sync_playwright
+    svg, js = _html_mascota(mascota, 'width="920" height="840" style="overflow:visible"')
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 920, "height": 840})
+        pg.set_content(f"<!doctype html><html><body style='margin:0;background:transparent'>{svg}{js}</body></html>")
+        pg.wait_for_timeout(150)
+        pg.screenshot(path=str(dest), omit_background=True)
+        b.close()
+    return dest
+
+
+def _pagina(est: dict, titulo: str, frase: str, mascota: str | None, lado: str = "izda", *,
+            mascota_img: str | None = None, fuentes: str | None = None) -> str:
+    """Un fotograma de muestra. `mascota_img`: la URL de un PNG de png_mascota en vez de pintarla aquí;
+    `fuentes`: la URL base de brands/_shared/fonts si la página no se abre como archivo (el panel)."""
     vars_css = ";".join(f"--{k}:{v}" for k, v in {"fuerte": est["fuerte"], "texto": est["texto"], "acento": est["acento"],
                                                    **(est.get("vars") or {})}.items())
     m_html, m_js = "", ""
-    if mascota:
-        import importlib
-        from engine.production.mascotas import DEFS
-        mod = importlib.import_module(f"engine.production.mascotas.{mascota}")
-        w, h = 920 * ESCALA_MASCOTA, 840 * ESCALA_MASCOTA
-        izq, arriba = (800 if lado == "dcha" else PIES_X) - 460 * ESCALA_MASCOTA, PIES_Y - 780 * ESCALA_MASCOTA
-        m_html = (f'<svg width="0" height="0" style="position:absolute">{DEFS}</svg>'
-                  f'<svg id="masc" viewBox="-460 -780 920 840" style="position:absolute;left:{izq}px;top:{arriba}px;'
-                  f'width:{w}px;height:{h}px;overflow:visible">{mod.svg("MASC")}</svg>')
-        m_js = (f"<script>{mod.js()}\nconst e = EXPR.saluda ? 'saluda' : (EXPR.idea ? 'idea' : Object.keys(EXPR)[0]);\n"
-                "crearMascota(document.querySelector('#masc .MASC')).pose({x: 0, y: 0, t: 0.3, quieto: 1, centroX: 0, ...ex(e)});"
-                "</script>")
+    w, h = 920 * ESCALA_MASCOTA, 840 * ESCALA_MASCOTA
+    izq, arriba = (800 if lado == "dcha" else PIES_X) - 460 * ESCALA_MASCOTA, PIES_Y - 780 * ESCALA_MASCOTA
+    pos = f"position:absolute;left:{izq}px;top:{arriba}px;width:{w}px;height:{h}px"
+    if mascota_img:
+        m_html = f'<img src="{html.escape(mascota_img)}" style="{pos}">'
+    elif mascota:
+        m_html, m_js = _html_mascota(mascota, f'style="{pos};overflow:visible"')
+    url_fuente = (lambda n: f"{fuentes.rstrip('/')}/{n}") if fuentes else (lambda n: (FUENTES / n).as_uri())
     barras = [("Lo que pagas", 0.82, "var(--rojo, #e2574c)"), ("Lo que podrías", 0.46, "var(--acento)"),
               ("Con el truco", 0.31, "var(--ok, #2ec47a)")]
     filas = "".join(
         f'<div class="fila"><span>{n}</span><div class="barra"><i style="width:{int(p * 100)}%;background:{c}"></i></div></div>'
         for n, p, c in barras)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:'Inter';src:url('{(FUENTES / "Inter-Variable.ttf").as_uri()}');font-weight:100 900}}
-@font-face{{font-family:'Bricolage';src:url('{(FUENTES / "BricolageGrotesque-Variable.ttf").as_uri()}');font-weight:200 800}}
+@font-face{{font-family:'Inter';src:url('{url_fuente("Inter-Variable.ttf")}');font-weight:100 900}}
+@font-face{{font-family:'Bricolage';src:url('{url_fuente("BricolageGrotesque-Variable.ttf")}');font-weight:200 800}}
 :root{{{vars_css}}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{est["fondo"]};color:{est["texto"]};font-family:'Inter',sans-serif}}

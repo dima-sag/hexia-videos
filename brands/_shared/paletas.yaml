@@ -1,0 +1,106 @@
+# Paletas para elegir en el panel (panel.cmd → Mi marca → Colores) o con /marca. Cada una es un estilo de `explica`:
+# al elegirla se copia en `estilos_explica` de la marca y queda como `pieza_base.estilo`.
+#   fondo: degradado de fondo · texto: subtítulos y textos · fuerte: títulos · acento: la palabra clave
+#   vars: colores de los dibujos (panel, línea, papel y su tinta, ok, rojo, tenue…)
+# Los nombres no pueden coincidir con los estilos del motor (noche, papel, pizarra, pop…).
+paletas:
+  medianoche:
+    nombre: Medianoche
+    desc: Azul noche y amarillo. Serio pero con chispa
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 85% at 50% 38%, #24315a 0%, #161f3a 60%, #0c1224 100%)"
+      texto: "#e8ecf6"
+      fuerte: "#ffffff"
+      acento: "#ffd166"
+      vars: {carcasa: "#0c1224", pant1: "#f5f7fb", pant2: "#dfe5ef", panel: "#22304f", linea: "#3a4a6e", ok: "#3ddc97",
+             papel: "#fbf7ee", tinta-papel: "#141c33", tenue: "#9fb0cf", rojo: "#ff6b6b"}
+  grafito:
+    nombre: Grafito
+    desc: Gris oscuro y lima. Tecnología y trucos
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 85% at 50% 38%, #2c2f36 0%, #1b1d22 60%, #101114 100%)"
+      texto: "#eceef2"
+      fuerte: "#ffffff"
+      acento: "#b8e35a"
+      vars: {carcasa: "#101114", pant1: "#f5f6f8", pant2: "#dfe2e7", panel: "#25282e", linea: "#3d4148", ok: "#4fd1c5",
+             papel: "#f5f6f8", tinta-papel: "#14161a", tenue: "#9aa0aa", rojo: "#ff6b6b"}
+  bosque:
+    nombre: Bosque
+    desc: Verde profundo y oro. Naturaleza, dinero, calma
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 85% at 50% 38%, #24453a 0%, #17302a 60%, #0e1f1b 100%)"
+      texto: "#e8f1ec"
+      fuerte: "#ffffff"
+      acento: "#f2c14e"
+      vars: {carcasa: "#0e1f1b", pant1: "#f5f7f4", pant2: "#dfe7e2", panel: "#1d3a31", linea: "#3b5e52", ok: "#5fd39b",
+             papel: "#fbf6ea", tinta-papel: "#17302a", tenue: "#9db8ad", rojo: "#ff6b5b"}
+  vino:
+    nombre: Vino
+    desc: Granate y melocotón. Cálido, gastronomía, estilo de vida
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 85% at 50% 38%, #4f1d30 0%, #31101d 60%, #1c0910 100%)"
+      texto: "#f6e9ee"
+      fuerte: "#ffffff"
+      acento: "#ffb38a"
+      vars: {carcasa: "#1c0910", pant1: "#fff8f5", pant2: "#f0e2e6", panel: "#4a2232", linea: "#6e3a4d", ok: "#6fd39b",
+             papel: "#fff6f0", tinta-papel: "#31101d", tenue: "#c9a4b2", rojo: "#ff5d73"}
+  oceano:
+    nombre: Océano
+    desc: Azul petróleo y coral. Viajes, mar, verano
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 85% at 50% 38%, #11505f 0%, #0a3340 60%, #061d24 100%)"
+      texto: "#e6f4f6"
+      fuerte: "#ffffff"
+      acento: "#ff8a5b"
+      vars: {carcasa: "#061d24", pant1: "#f4fbfc", pant2: "#dcecef", panel: "#12505f", linea: "#2b6b7a", ok: "#5ee0a0",
+             papel: "#f4fbfc", tinta-papel: "#0a2e38", tenue: "#8fbcc6", rojo: "#ff4d6d"}
+  crema:
+    nombre: Crema
+    desc: Papel crema y tomate. Cercano, cocina, casa
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 90% at 50% 40%, #fbf7ef 0%, #f3ead9 62%, #e8dcc6 100%)"
+      texto: "#3a3226"
+      fuerte: "#1c160f"
+      acento: "#d9481f"
+      vars: {carcasa: "#2a2420", pant1: "#ffffff", pant2: "#efe9de", panel: "#ebe0cc", linea: "#cdbfa6", ok: "#2e7d5b",
+             papel: "#ffffff", tinta-papel: "#1c160f", tenue: "#7b6d5a", rojo: "#b8322a"}
+  papel_azul:
+    nombre: Papel y azul
+    desc: Blanco roto y azul eléctrico. Limpio, educativo
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 90% at 50% 40%, #fbfaf6 0%, #f2efe6 62%, #e6e1d3 100%)"
+      texto: "#2b2a33"
+      fuerte: "#14131a"
+      acento: "#2560f0"
+      vars: {carcasa: "#14131a", pant1: "#ffffff", pant2: "#efece4", panel: "#ebe6d8", linea: "#cfc8b5", ok: "#2e8b57",
+             papel: "#ffffff", tinta-papel: "#14131a", tenue: "#6f6b62", rojo: "#d64545"}
+  menta:
+    nombre: Menta
+    desc: Verde menta y fucsia. Fresco, salud, bienestar
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 90% at 50% 40%, #f2fbf6 0%, #e3f4ea 62%, #d2eadc 100%)"
+      texto: "#1f3a2e"
+      fuerte: "#0f241b"
+      acento: "#d63a72"
+      vars: {carcasa: "#0f241b", pant1: "#ffffff", pant2: "#eaf5ef", panel: "#d7ece0", linea: "#b3d4c1", ok: "#1f9d63",
+             papel: "#ffffff", tinta-papel: "#0f241b", tenue: "#5a7669", rojo: "#c93030"}
+  lavanda:
+    nombre: Lavanda
+    desc: Lila suave y violeta. Creativo, curioso, IA
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 90% at 50% 40%, #f6f3fd 0%, #ebe5fa 62%, #ddd4f4 100%)"
+      texto: "#2c2346"
+      fuerte: "#170f30"
+      acento: "#6236e0"
+      vars: {carcasa: "#170f30", pant1: "#ffffff", pant2: "#f1edfb", panel: "#e4dcf7", linea: "#c6b8ee", ok: "#1f9d63",
+             papel: "#ffffff", tinta-papel: "#170f30", tenue: "#6f6592", rojo: "#d63c3c"}
+  limon:
+    nombre: Limón
+    desc: Amarillo intenso y azul. Llamativo, humor, ofertas
+    estilo:
+      fondo: "radial-gradient(ellipse 120% 90% at 50% 40%, #ffe680 0%, #ffd84a 62%, #f5c623 100%)"
+      texto: "#1d1a10"
+      fuerte: "#0d0b05"
+      acento: "#1a45d6"
+      vars: {carcasa: "#0d0b05", pant1: "#ffffff", pant2: "#fff6cf", panel: "#fff1b0", linea: "#d9b21c", ok: "#0f7a47",
+             papel: "#ffffff", tinta-papel: "#0d0b05", tenue: "#5e5021", rojo: "#c62020"}

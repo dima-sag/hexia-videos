@@ -32,6 +32,15 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
 - `/marca`: monta tu marca con preguntas (de qué va la cuenta, a quién habla, tono), te enseña paletas de colores
   para elegir y deja fijados el estilo, la voz, la mascota y la música. Desde ahí, cada vídeo nuevo sale ya con tu marca.
 
+## El panel (sin chat)
+Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador un panel que no sale de tu ordenador.
+- **Mi marca:** 10 paletas de colores pintadas con tu mascota, la mascota y su lado, la música (con las pistas para
+  escuchar) y la voz (ElevenLabs o la gratuita, con botón de escuchar).
+- **Mis vídeos:** verlos, descargarlos y copiar el texto del post.
+- **Ideas:** apuntarlas y copiar la orden para pegarla en el chat.
+
+Lo que guardas vale para los vídeos nuevos. El guion, los datos y los dibujos se hacen en el chat.
+
 **El orden recomendado:** primero un vídeo con Pip (`/empezar` ya lo hace), luego `/marca` y, cuando quieras, `/mascota`.
 Un vídeo por conversación: al acabar uno, `/clear` y a por el siguiente (todo queda guardado en la carpeta).
 
@@ -44,6 +53,7 @@ brands/_plantilla/     la base de tu marca (la copia /marca)
 brands/_shared/        fuentes, efectos de sonido y música del kit
 AGENTS.md / CLAUDE.md  instrucciones para la IA (la receta de una pieza y las reglas)
 MASCOTAS.md            cómo funcionan y cómo se crean las mascotas
+panel.cmd              el panel: tu marca, tus vídeos y tus ideas (panel.command en Mac)
 ```
 
 ## Licencias de lo que trae
