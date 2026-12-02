@@ -21,8 +21,9 @@ Cada paso es una frase que pegas en Claude Code. Entre paso y paso escribe **`/c
 
 > Clona https://github.com/dima-sag/hexia-videos en esta misma carpeta y sigue las instrucciones de .claude/skills/empezar/SKILL.md
 
-Comprueba qué tienes e instala lo que falta (Python, FFmpeg, paquetes): **di que sí a cada permiso**. Te ayuda a sacar
-la clave de ElevenLabs (sin que pase por el chat) y hace solo el vídeo de prueba con **Pip**, la mascota de ejemplo.
+Comprueba qué tienes e instala lo que falta (Python, FFmpeg, paquetes): **di que sí a cada permiso**. Al acabar de
+instalar se abre **tu panel** en el navegador: ahí pegas la clave de ElevenLabs (sin que pase por el chat). Luego hace
+solo el vídeo de prueba con **Pip**, la mascota de ejemplo, y lo ves en el panel, en «Mis vídeos».
 
 ### Paso 2 · Tu marca (10-15 min)
 > /marca

@@ -59,6 +59,14 @@ tanto sigue con el paso 5 (la cuenta de ElevenLabs).
 `scripts\python-gpu.cmd scripts\comprobar_kit.py` (Mac: `scripts/python-gpu scripts/comprobar_kit.py`). Si FFmpeg está
 instalado pero fuera del PATH, el script apunta su ruta en `.env` solo. Arregla cada «NO».
 
+## 4b. Abrir su panel
+En cuanto el paso 4 dé OK, lanza el panel **en segundo plano** (no se para; si tu herramienta no puede dejar algo en
+marcha, dile que haga doble clic en `panel.cmd` de la carpeta, o `panel.command` en Mac):
+`.venv\Scripts\python.exe scripts\panel.py` (Mac: `.venv/bin/python scripts/panel.py`).
+Abre solo su navegador en `http://127.0.0.1:8790` (si ese puerto está ocupado, el siguiente: míralo en la salida).
+Dile en dos líneas: «este es tu panel, solo funciona en tu ordenador; aquí pondrás la clave ahora, verás tus vídeos y
+elegirás colores, voz y música. Déjalo abierto».
+
 ## 5. Clave de ElevenLabs (recomendada, no obligatoria)
 Explica en dos frases: ElevenLabs pone la voz buena a los vídeos; la cuenta gratis vale para probar (unos 10 minutos de
 voz al mes, sin uso comercial; para publicar en una cuenta que gane dinero hace falta el plan Starter).
@@ -67,13 +75,14 @@ prueba (Microsoft Edge, sin cuenta; si no hay internet, la del sistema). Dile qu
 `[excited]` ni `[whispers]` y que es para practicar; la clave la puede poner luego con este mismo paso. Sigue al 6.
 1. Si no tiene cuenta: https://elevenlabs.io/app/sign-up (con Google es un clic).
 2. Que vaya a https://elevenlabs.io/app/settings/api-keys → **Create API key**, le ponga un nombre (p. ej. «vídeos»),
-   deje los permisos por defecto (o al menos Text to Speech y Voices) y pulse crear. Que la **copie** (el botón de
-   copiar) y te diga «copiada». Que no la pegue en el chat.
-3. Lanza `scripts\python-gpu.cmd scripts\clave_elevenlabs.py`: la lee del portapapeles, la comprueba con ElevenLabs y
-   la guarda en `.env`, enseñando solo el principio y el final. Dile cuántos créditos le quedan.
-4. Si dice que no hay clave en el portapapeles, que la copie otra vez y repite.
-5. Otra forma, sin portapapeles: en el panel (`panel.cmd` → Mi marca → Voz) hay un campo oculto para pegarla; la
-   comprueba y la guarda igual.
+   deje los permisos por defecto (o al menos Text to Speech y Voices) y pulse crear. Que la **copie** con el botón de
+   copiar (ElevenLabs solo la enseña una vez). Que no la pegue en el chat.
+3. **En el panel** (paso 4b): pestaña Mi marca → bloque Voz → que la pegue en el campo de la clave (sale con
+   asteriscos) y pulse guardar. El panel la comprueba con ElevenLabs y la guarda en `.env`; si no vale, lo dice ahí.
+   Cuando te diga «guardada», compruébalo tú con `scripts\python-gpu.cmd scripts\clave_elevenlabs.py --comprobar`
+   (enseña solo el principio y el final) y dile cuántos créditos le quedan.
+4. Sin panel, por el portapapeles: con la clave copiada, lanza `scripts\python-gpu.cmd scripts\clave_elevenlabs.py`
+   (la lee, la comprueba y la guarda igual). Si dice que no hay clave en el portapapeles, que la copie otra vez.
 
 ## 6. Primera prueba: Pip sin gastar nada
 `scripts\python-gpu.cmd scripts\probar_mascota.py ejemplo hoja` → enséñale la hoja de expresiones de **Pip**
@@ -92,9 +101,9 @@ Pide OK y lanza en una sola orden el render y la revisión:
   su mascota más adelante. Sin clave, es la voz de prueba de Edge (se cambia en `.env`: `CE_VOZ_EDGE`, `CE_VOZ_EDGE_TONO`).
 
 ## 8. Cierre
-Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo. Cuéntale que tiene un **panel**: doble clic en
-`panel.cmd` de la carpeta del kit (Mac: `panel.command`) para ver sus vídeos, elegir colores, mascota, música y voz de
-su marca, y apuntar ideas.
+Resume en 3-4 líneas qué ha quedado instalado y dónde está el vídeo. Dile que en su **panel** (el que ya tiene abierto,
+pestaña Mis vídeos) ya sale Pip para verlo y descargarlo, y que en Mi marca puede elegir ya colores, música y voz con
+clics. Otro día lo abre con doble clic en `panel.cmd` de la carpeta del kit (Mac: `panel.command`).
 
 Lo normal es que haya clonado el kit en la misma carpeta donde abrió Claude Code (la frase dice «en esta misma
 carpeta»): entonces, la próxima vez, que abra Claude Code en esa misma carpeta y ya. Si la carpeta no estaba vacía y lo
