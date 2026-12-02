@@ -20,12 +20,21 @@ en tu ordenador; lo subes tú a tus redes.
 Hace falta Claude Code (o Antigravity, o Codex): instala programas y crea archivos en tu ordenador. El chat normal
 (claude.ai, la pestaña Chat de la app, ChatGPT o Gemini) no puede. A partir de ahí, abre siempre Claude Code en esa misma carpeta.
 
+**¿Y si no tengo nada instalado?** Python, FFmpeg y lo demás lo instala la IA (te pide permiso en cada paso). Solo
+dos cosas van antes:
+- **Git**, para clonar. En Windows, Claude Code ya lo pide al instalarse. Si te dice que no encuentra `git`, contesta
+  «instala Git con winget y sigue»: Windows te preguntará si permites cambios, dile que sí.
+- **En Mac, Homebrew**, porque pide la contraseña del Mac y eso no lo puede escribir la IA. Abre la app **Terminal**,
+  pega la orden que sale en [brew.sh](https://brew.sh), pulsa Enter, escribe tu contraseña (no se ve mientras la
+  escribes, es normal) y Enter otra vez. Tarda unos minutos y de paso instala Git. Si al final pone «Next steps»,
+  pega también esas líneas. Después, sigue con la frase.
+
 `/empezar` comprueba qué tienes y, con tu permiso, instala Python 3.12, FFmpeg y lo demás, te ayuda a sacar la clave de
 ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**, la mascota de ejemplo. Tarda unos
 15-20 minutos la primera vez. Al acabar te pregunta: «¿me das una idea o la URL de un reel/short?».
 
 ## Qué necesitas
-- **Windows 10 u 11** (probado). En **Mac** debería funcionar, pero no está probado: necesitas Homebrew.
+- **Windows 10 u 11** (probado). En **Mac** debería funcionar, pero no está probado: antes, Homebrew (arriba).
 - **Claude Code** con tu suscripción de Claude (Pro o superior). Probado con él. También deberían servir
   **Antigravity** (con tu cuenta de Google) y **Codex** de OpenAI (con ChatGPT Plus o superior), aunque no están
   probados: si no reconocen `/video` como orden, dile «sigue `.claude/skills/video/SKILL.md` con esta idea: …».

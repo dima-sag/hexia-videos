@@ -37,8 +37,10 @@ En una sola orden, mira y enseña en una tabla qué hay y qué falta:
   `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`. FFmpeg lo encuentra solo `comprobar_kit.py` (paso 4).
 
 **Mac:**
-- Si no hay Homebrew, no lo instales tú (pide la contraseña del Mac): dile que abra la app Terminal, pegue la orden de
-  https://brew.sh y te avise.
+- Si no hay Homebrew, no lo instales tú (pide la contraseña del Mac y tu terminal no puede escribirla): dile que abra
+  la app Terminal, pegue la orden de https://brew.sh, pulse Enter, escriba su contraseña (no se ve mientras la escribe,
+  es normal) y Enter, y que te avise al acabar. Si al final Homebrew le pide añadirlo al PATH («Next steps»), que pegue
+  también esas dos líneas.
 - `brew install python@3.12 ffmpeg`
 
 ## 3. Entorno del kit (un solo OK, ~5-10 min; ~1,5 GB)
