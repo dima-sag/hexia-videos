@@ -9,7 +9,11 @@ subtítulos, música y efectos, **hablando con Claude Code** (o con Gemini en An
 de un vídeo que ha funcionado, y te prepara el guion, comprueba los datos, dibuja y renderiza. El resultado es un MP4
 en tu ordenador; lo subes tú a tus redes.
 
-## Instalación en una frase
+## Paso a paso
+Cada paso es una frase que pegas en Claude Code. Entre paso y paso escribe **`/clear`**: empieza una conversación limpia
+(gasta menos plan) y no pierdes nada, todo queda en la carpeta. En Antigravity o Codex, abre una conversación nueva.
+
+### Paso 1 · Instalar (una vez, 15-20 min)
 1. Crea una carpeta **vacía** para tus vídeos, por ejemplo `Documentos\hexia-videos` (sin tildes ni espacios).
 2. Abre **Claude Code** en esa carpeta: en la app de escritorio, pestaña Code y elige la carpeta; en la terminal, `cd` a
    ella y `claude`. (O Antigravity o Codex con esa carpeta abierta.)
@@ -17,21 +21,55 @@ en tu ordenador; lo subes tú a tus redes.
 
 > Clona https://github.com/dima-sag/hexia-videos en esta misma carpeta y sigue las instrucciones de .claude/skills/empezar/SKILL.md
 
-Hace falta Claude Code (o Antigravity, o Codex): instala programas y crea archivos en tu ordenador. El chat normal
-(claude.ai, la pestaña Chat de la app, ChatGPT o Gemini) no puede. A partir de ahí, abre siempre Claude Code en esa misma carpeta.
+Comprueba qué tienes e instala lo que falta (Python, FFmpeg, paquetes): **di que sí a cada permiso**. Te ayuda a sacar
+la clave de ElevenLabs (sin que pase por el chat) y hace solo el vídeo de prueba con **Pip**, la mascota de ejemplo.
 
-**¿Y si no tengo nada instalado?** Python, FFmpeg y lo demás lo instala la IA (te pide permiso en cada paso). Solo
-dos cosas van antes:
+### Paso 2 · Tu marca (10-15 min)
+> /marca
+
+Te pregunta de qué va tu cuenta (personal o de un tema), a quién hablas y en qué tono. Eliges paleta de colores, voz y
+música, y te deja 5 ideas. Desde aquí, cada vídeo sale con tu marca. (También se cambia en el panel, más abajo.)
+
+### Paso 3 · Tu primer vídeo
+> /video un vídeo de 3 trucos para ahorrar en el súper
+
+Con tu idea: comprueba los datos, escribe el guion, dibuja, te enseña una vista previa y, con tu OK, saca el MP4.
+El texto del post queda listo para copiar.
+
+### Paso 4 · Replicar un vídeo que ha funcionado
+> /video replica este reel: https://www.instagram.com/reel/…
+
+Lo baja, lo mide (gancho, ritmo, pausas, audio), te explica por qué funcionó y hace una versión tuya mejor, con tus
+datos comprobados. Vale de Instagram, TikTok o YouTube Shorts.
+
+### Paso 5 · Comentar una noticia
+> /video comenta esta noticia: https://…
+
+Pone la noticia en pantalla nada más empezar y la mascota la explica.
+
+### Paso 6 · Tu plantilla
+> /plantilla https://… https://…
+
+Con 1-3 vídeos del mismo estilo saca cómo están hechos (gancho, tramos, ritmo, texto, música), lo mejora y lo guarda
+como plantilla tuya. Luego: «/video con mi plantilla X sobre …».
+
+### Paso 7 · Tu mascota (tu avatar)
+> /mascota
+
+Concepto, bocetos para elegir, animación 2.5D y voz. Lleva su rato: hazlo con calma. Hasta entonces, tus vídeos salen
+con Pip.
+
+### Si no tienes nada instalado
+Python, FFmpeg y lo demás lo instala la IA en el paso 1. Solo dos cosas van antes:
 - **Git**, para clonar. En Windows, Claude Code ya lo pide al instalarse. Si te dice que no encuentra `git`, contesta
   «instala Git con winget y sigue»: Windows te preguntará si permites cambios, dile que sí.
 - **En Mac, Homebrew**, porque pide la contraseña del Mac y eso no lo puede escribir la IA. Abre la app **Terminal**,
   pega la orden que sale en [brew.sh](https://brew.sh), pulsa Enter, escribe tu contraseña (no se ve mientras la
   escribes, es normal) y Enter otra vez. Tarda unos minutos y de paso instala Git. Si al final pone «Next steps»,
-  pega también esas líneas. Después, sigue con la frase.
+  pega también esas líneas. Después, el paso 1.
 
-`/empezar` comprueba qué tienes y, con tu permiso, instala Python 3.12, FFmpeg y lo demás, te ayuda a sacar la clave de
-ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**, la mascota de ejemplo. Tarda unos
-15-20 minutos la primera vez. Al acabar te pregunta: «¿me das una idea o la URL de un reel/short?».
+Hace falta Claude Code (o Antigravity, o Codex): instala programas y crea archivos en tu ordenador. El chat normal
+(claude.ai, la pestaña Chat de la app, ChatGPT o Gemini) no puede. Abre siempre Claude Code en la carpeta del kit.
 
 ## Qué necesitas
 - **Windows 10 u 11** (probado). En **Mac** debería funcionar, pero no está probado: antes, Homebrew (arriba).
@@ -43,17 +81,6 @@ ElevenLabs (sin que pase por el chat) y renderiza el vídeo de prueba de **Pip**
   minutos de voz al mes, sin uso comercial; para publicar en una cuenta que gane dinero, el plan Starter. **Sin ella
   también funciona:** el kit usa una voz gratuita de prueba (Microsoft Edge), peor pero suficiente para practicar.
 - 5 GB libres y conexión a internet.
-
-## Qué puedes pedirle
-- `/video` y una idea: «un vídeo de 3 trucos para ahorrar en el súper».
-- `/video` y una URL: «replica este reel: https://www.instagram.com/reel/…». Lo baja, lo mide (gancho, ritmo,
-  pausas, audio), escribe por qué funcionó y hace una versión tuya mejor, con tus datos comprobados.
-- `/mascota`: crea con él tu propia mascota (concepto, bocetos para elegir, animación 2.5D, voz).
-- `/video` y la URL de una noticia: la pone en pantalla nada más empezar y la mascota la explica.
-- `/plantilla` y 1-3 enlaces de vídeos del mismo estilo: saca cómo están hechos (gancho, tramos, ritmo, texto,
-  música), lo mejora y lo guarda como plantilla tuya para hacer más vídeos así con otros temas.
-- `/marca`: monta tu marca con preguntas (de qué va la cuenta, a quién habla, tono), te enseña paletas de colores
-  para elegir y deja fijados el estilo, la voz, la mascota y la música. Desde ahí, cada vídeo nuevo sale ya con tu marca.
 
 ## El panel (sin chat)
 Doble clic en **`panel.cmd`** (en Mac, `panel.command`): se abre en tu navegador un panel que no sale de tu ordenador.
@@ -75,9 +102,6 @@ El kit es tuyo: pídele a la IA las funciones que te falten y adáptalo a lo que
   líneas, en tus datos gana lo tuyo y en el código la versión nueva; tu IA puede volver a aplicar tus cambios.
 - Si has tocado código, te pregunta antes. Y si algo no te convence, `actualizar.py --deshacer` te devuelve a como
   estabas. ¿No quieres ni el aviso? `CE_KIT_SIN_AVISOS=1` en `.env`.
-
-**El orden recomendado:** primero un vídeo con Pip (`/empezar` ya lo hace), luego `/marca` y, cuando quieras, `/mascota`.
-Un vídeo por conversación: al acabar uno, `/clear` y a por el siguiente (todo queda guardado en la carpeta).
 
 ## Estructura
 ```

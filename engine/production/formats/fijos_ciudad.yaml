@@ -1,0 +1,129 @@
+# Vídeos fijos de ciudad (el autor, 2-dic-2026: «todo lo que funciona en las ciudades… una lista de vídeos típicos para hacer
+# en todas las ciudades y replicar cada X tiempo, y si lanzamos una nueva ciudad, tirar de allí»).
+# Sale de los datos del 1 al 29 de noviembre (madrid, barcelona, malaga; IG y Facebook): docs/FIJOS_CIUDAD.md.
+# La usa scripts/fijos_ciudad.py (estado y proponer). Cada vez, el mismo tema con datos de hoy y un ángulo nuevo:
+# nunca el mismo vídeo con otra ciudad pegada (docs/ARRANQUE_CIUDADES.md, «que no parezca una red de vídeos repetidos»).
+#
+# Campos: nombre · por_que (cifras) · cada_dias (cuándo vuelve a tocar en la misma ciudad) · meses (solo en esos meses;
+# vacío = todo el año) · contenido {tipo, tema} · gancho (modelo; {ciudad} se sustituye) · buscar (datos que hay que
+# comprobar con fuente oficial antes de producir) · ejemplos {marca: [piezas]} (lo ya hecho cuenta como hecho).
+
+fijos:
+  - id: museos-gratis
+    nombre: Museos gratis y a qué hora entrar
+    por_que: 'm09 182k IG (21×), g01 140k (11×), b05 75k, b48 67k. «guia/gratis» es lo que más rinde de media en las tres.'
+    cada_dias: 120
+    contenido: {tipo: guia, tema: gratis}
+    gancho: '¡Museos gratis en {ciudad}! El domingo a las cuatro, tres dejan de cobrar a la vez.'
+    buscar: horario gratuito de cada museo en su web oficial (cambia con la temporada), precio normal, si hay que reservar
+    ejemplos: {madrid: [m09_oso-museos-gratis], barcelona: [b05_castillo-montjuic-12-euros, b48_ayuntamiento-gratis-domingo], malaga: [g01_domingo-16h-tres-museos, g15_museos-nunca-se-paga]}
+
+  - id: dia-0-euros
+    nombre: Un día en la ciudad por 0 €, en orden y con hora
+    por_que: 'm52 222k en FB y +1.631 seguidores; g13 99k IG (7,6×). Es el formato que más seguidores da en Facebook.'
+    cada_dias: 120
+    contenido: {tipo: guia, tema: gratis}
+    gancho: '¡Cero euros! Un día entero en {ciudad} sin pagar nada, y en este orden.'
+    buscar: horarios y gratuidad de cada parada (web oficial), qué parte sí se paga (barcas, miradores), hora de la puesta de sol ese mes
+    ejemplos: {madrid: [m52_oso-dia-madrid-0-euros], malaga: [g13_malaga-en-un-dia-avatar]}
+
+  - id: ruta-a-pie
+    nombre: La ciudad en uno o tres días a pie, con kilómetros y paradas
+    por_que: 'm39 208k IG (25×); m64 182k en FB (+909 seguidores).'
+    cada_dias: 150
+    contenido: {tipo: guia, tema: sitios}
+    gancho: '¡Cuatro kilómetros y medio, nueve paradas y {algo gratis}! {ciudad} en un día, andando.'
+    buscar: ruta real medida en el mapa (km y minutos), horario y precio de cada parada, qué es gratis y cuándo
+    ejemplos: {madrid: [m39_oso-ruta-madrid-3-dias, m64_madrid-en-un-dia-a-pie]}
+
+  - id: aeropuerto-barato
+    nombre: Salir del aeropuerto por lo mínimo
+    por_que: 'gm01 312k en FB (+1.405 seguidores) y 65k IG. Transporte es el tema con más media de las tres ciudades (7,7×).'
+    cada_dias: 180
+    contenido: {tipo: guia, tema: transporte}
+    gancho: '¿{precio caro} por salir del aeropuerto de {ciudad}? Te lo ahorras así.'
+    buscar: tarifas oficiales del consorcio/empresa de transporte (bus, metro, tren, suplemento de aeropuerto), horarios, tarjeta necesaria
+    ejemplos: {madrid: [gm01_barajas-sin-suplemento]}
+
+  - id: transporte-gratis
+    nombre: Transporte gratis o casi (bus, parking, abonos, descuentos)
+    por_que: 'm51 parking gratis 155k (18×), m18 buses gratis 107k (13×), g09 bus a 50 céntimos 85k (6,5×).'
+    cada_dias: 90
+    contenido: {tipo: guia, tema: transporte}
+    gancho: '¡No vuelvas a pagar {cosa} en {ciudad}!'
+    buscar: condiciones oficiales (horario, requisitos, tarjeta), precio normal frente al rebajado; un ángulo distinto cada vez
+    ejemplos: {madrid: [m51_oso-parking-gratis, m18_oso-bus-gratis], malaga: [g09_bus-50-centimos], barcelona: [b42_bus-letras-h-v-d]}
+
+  - id: gratis-poco-conocido
+    nombre: Un sitio gratis que casi nadie conoce (azotea, edificio, jardín)
+    por_que: 'm15 azotea gratis 255k (30×, el récord de madrid), m34 edificios gratis 80k, b48 67k, g04 41k.'
+    cada_dias: 60
+    contenido: {tipo: guia, tema: gratis}
+    gancho: '¡No pagues por {sitio de pago}! En la misma esquina hay uno gratis.'
+    buscar: que sea gratis de verdad y cuándo (web oficial), si hay que reservar, foto real reconocible para el fotograma 0
+    ejemplos: {madrid: [m15_oso-azotea-gratis, m34_oso-edificios-gratis], barcelona: [b48_ayuntamiento-gratis-domingo], malaga: [g04_botanico-con-perro-domingo]}
+
+  - id: residente-gratis
+    nombre: Lo que el empadronado tiene gratis o a mitad de precio
+    por_que: 'b04 empadronado en Barcelona 168k (14×).'
+    cada_dias: 180
+    contenido: {tipo: guia, tema: gratis}
+    gancho: 'Si estás empadronado en {ciudad}, {sitio famoso} te sale gratis.'
+    buscar: tarifas de residente en la web oficial de cada sitio y qué documento piden
+    ejemplos: {barcelona: [b04_empadronado-park-guell-sagrada]}
+
+  - id: escapada-barata
+    nombre: Escapada a una hora, barata o gratis (nieve, pueblos, patrimonio)
+    por_que: 'm36 esquiar 211k (25×), m11 patrimonio en tren 120k, m56 76k en FB (+584 seguidores), m79 nieve en bus 3 € 75k en FB, g31 pueblos blancos 10k en FB (39× su mediana).'
+    cada_dias: 60
+    contenido: {tipo: guia, tema: escapadas}
+    gancho: '¡{precio} y te deja en {destino}: el {línea}, desde {sitio de la ciudad}!'
+    buscar: precio y horario oficial del transporte, precio de la entrada o forfait, qué es gratis; en invierno, nieve y estaciones abiertas
+    ejemplos: {madrid: [m36_oso-esquiar-cerca-madrid, m11_oso-escapadas-tren, m56_cinco-planes-1h-gratis, m79_nieve-bus-691-3-euros], malaga: [g31_pueblos-blancos-1h, g34_rutas-invierno-1h]}
+
+  - id: navidad
+    nombre: 'Navidad: luces (ruta y fechas), belenes gratis, mercadillos y pista de hielo'
+    por_que: '«plan/navidad» 2,4× de media en IG (34 vídeos); en FB m58 164k, m72 126k, m76 172k. g10 luces de Larios 105k.'
+    cada_dias: 330
+    meses: [11, 12]
+    contenido: {tipo: plan, tema: navidad}
+    gancho: '¡{cifra}! Así de {grande} es {lo nuevo} de la Navidad en {ciudad}, y se ve gratis.'
+    buscar: fechas y horas oficiales del encendido, recorrido, belenes y mercadillos (web del ayuntamiento), qué es gratis
+    nota: no es un vídeo, es una tanda (4-6 piezas de 1 a 20 de noviembre); las que tengan fecha, por la vía rápida
+    ejemplos: {madrid: [m58_navidad-madrid-guia, m72_belenes-gratis-ruta, m76_pista-hielo-gratis-vallecas, m22_oso-luces-navidad], barcelona: [b29_ferias-navidad-plano, b43_ruta-luces-gratis], malaga: [g10_luces-larios-2026, gg01_ruta-luces-nuevas-2026]}
+
+  - id: ayudas-municipales
+    nombre: Ayudas y bonos del ayuntamiento o la comunidad (cultura, bici, transporte)
+    por_que: 'b20 bonus cultura 128k (11×), b32 ayudas bici 84k (7×). «actualidad/ayudas» 7× de media.'
+    cada_dias: 60
+    contenido: {tipo: actualidad, tema: ayudas}
+    gancho: '¡{ciudad} te da {cifra} euros para {qué}… y {matiz que sorprende}!'
+    buscar: convocatoria abierta en la sede electrónica (BOP/boletín municipal), requisitos, plazo; si no hay ninguna abierta, no se hace
+    proponer: false   # sin convocatoria no hay vídeo: lo traen el radar y la vía rápida cuando sale una
+    ejemplos: {barcelona: [b20_bonus-cultura-20-euros, b32_ayudas-bici-electrica]}
+
+  - id: puentes-del-ano
+    nombre: Los puentes del año que viene en la ciudad (con festivos locales)
+    por_que: 'g12 puentes 2027 en Málaga 70k (5×); a01 puentes de una marca de viajes fue el primer viral (520k).'
+    cada_dias: 330
+    meses: [10, 11, 12]
+    contenido: {tipo: guia, tema: calendario}
+    gancho: 'Puentes {año} en {ciudad}: con {n} días de vacaciones, {m} libres.'
+    buscar: calendario laboral del año en el BOE, el boletín autonómico y el del ayuntamiento (festivos locales)
+    ejemplos: {malaga: [g12_puentes-2027-avatar]}
+
+  - id: derechos-consumidor
+    nombre: Lo que no te pueden cobrar (bares, tiendas, taxis)
+    por_que: 'g29 cubierto ilegal en Andalucía 80k (7×, 206 comentarios).'
+    cada_dias: 180
+    contenido: {tipo: aviso, tema: comida}
+    gancho: '{Lo que te cobran}: si te lo cobran aparte en {ciudad}, es ilegal.'
+    buscar: la norma autonómica o municipal y el organismo de consumo que lo recuerda (con fecha); es un recordatorio, no una ley nueva
+    ejemplos: {malaga: [g29_bar-cubierto-ilegal]}
+
+# Lo que NO va en la lista (datos del mismo periodo, mediana frente a la de su cuenta):
+no_hacer:
+  - 'Guías de restaurantes y locales: 0,2-0,3× (además, la comida será de pago: memoria «ciudades sin comida gratis»).'
+  - 'Curiosidades y cifras de la ciudad («¿cuántos bares hay?», «el Raval»): 0,36×.'
+  - 'Carruseles de planes del finde: 0,2-0,4×. Los planes del finde en vídeo siguen como fijo semanal (docs/PLANES_FINDE.md).'
+  - 'Eventos sin «gratis» ni precio (ovejas, carreras, conciertos sin truco de entradas): 0,36×.'
